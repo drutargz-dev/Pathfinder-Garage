@@ -99,17 +99,25 @@
       -ms-overflow-style: none;
       scrollbar-width: none;
     }
-    /* Fix iOS Safari native date input intrinsic min-width overflow */
-input, select, textarea {
+    /* Force iOS Safari date input & parent containers to respect column width */
+form div, .grid, [style*="grid"], [style*="flex"] {
   min-width: 0;
-  max-width: 100%;
-  box-sizing: border-box;
 }
 input[type="date"] {
   -webkit-appearance: none;
   appearance: none;
-  width: 100%;
-  display: block;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  display: block !important;
+  overflow: hidden;
+}
+@media (max-width: 480px) {
+  input[type="date"] {
+    font-size: 14px !important;
+    padding-left: 10px !important;
+    padding-right: 10px !important;
+  }
 }
   </style>
 </head>
