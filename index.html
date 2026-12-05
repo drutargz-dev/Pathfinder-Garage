@@ -1,1966 +1,1417 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#14241C" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b1410" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="Pathfinder" />
-  <title>Pathfinder Garage — 2022 Nissan Pathfinder Platinum 4WD</title>
-
-  <!-- Inline PWA Manifest injected dynamically -->
-  <link id="pwa-manifest" rel="manifest" />
-
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- Google Fonts: Inter & JetBrains Mono -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
-
-  <!-- Lucide Icons -->
-  <script src="https://unpkg.com/lucide@latest"></script>
-
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
-            mono: ['JetBrains Mono', 'monospace'],
-          },
-          colors: {
-            obsidian: {
-              950: '#0A0F0C',
-              900: '#101713',
-              850: '#14241C',
-              800: '#1E3328',
-              700: '#274234',
-              600: '#335744',
-            },
-            slatecard: {
-              900: '#111714',
-              800: '#18211C',
-              700: '#222E28',
-            }
-          }
-        }
-      }
-    };
-  </script>
-
+  <meta name="apple-mobile-web-app-title" content="Pathfinder Garage" />
+  <title>Pathfinder Garage</title>
   <style>
-    * {
-      -webkit-tap-highlight-color: transparent;
+    :root {
+      --bg: #070d0a;
+      --surface: #0d1813;
+      --surface-2: #12211a;
+      --border: rgba(110, 231, 183, 0.14);
+      --border-strong: rgba(110, 231, 183, 0.28);
+      --text: #eef5f1;
+      --muted: #98aba2;
+      --accent: #10b981;
+      --accent-dark: #065f46;
+      --accent-soft: rgba(16, 185, 129, 0.14);
+      --mono-accent: #5eead4;
+      --warn: #f59e0b;
+      --warn-soft: rgba(245, 158, 11, 0.16);
+      --danger: #ef4444;
+      --nav-height: 64px;
     }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      min-width: 0;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      max-width: 100vw;
+      overflow-x: hidden;
+      background: radial-gradient(circle at top, #10241b 0%, var(--bg) 58%);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
     body {
-      background-color: #0A0F0C;
-      color: #F3F6F4;
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      overscroll-behavior-y: none;
+      padding-bottom: calc(var(--nav-height) + env(safe-area-inset-bottom) + 24px);
     }
-    /* Custom subtle scrollbar */
-    ::-webkit-scrollbar {
-      width: 5px;
-      height: 5px;
+
+    /* Top Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: calc(10px + env(safe-area-inset-top)) 16px 10px;
+      background: rgba(7, 13, 10, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
     }
-    ::-webkit-scrollbar-track {
-      background: #0A0F0C;
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
     }
-    ::-webkit-scrollbar-thumb {
-      background: #274234;
-      border-radius: 9999px;
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(145deg, #133829, #091a13);
+      border: 1px solid var(--border-strong);
+      display: grid;
+      place-items: center;
+      color: var(--accent);
+      flex-shrink: 0;
+      font-weight: 700;
+      font-size: 15px;
     }
-    /* Safe area bottom padding for iPhone PWA */
-    .pb-safe {
-      padding-bottom: calc(env(safe-area-inset-bottom, 12px) + 4.75rem);
+
+    .brand-title-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
     }
-    .bottom-nav-safe {
-      padding-bottom: env(safe-area-inset-bottom, 8px);
+
+    .brand-title {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
     }
-    .hero-gradient {
-      background: linear-gradient(145deg, #1E3328 0%, #14241C 58%, #0E1712 100%);
+
+    .badge-4wd {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      color: var(--mono-accent);
+      border: 1px solid var(--border-strong);
     }
-    .card-surface {
-      background: #111714;
-      border: 1px solid rgba(52, 211, 153, 0.12);
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
-    .card-elevated {
-      background: #18211C;
-      border: 1px solid rgba(255, 255, 255, 0.08);
+
+    .odo-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      color: var(--mono-accent);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+      cursor: pointer;
     }
-    .no-scrollbar::-webkit-scrollbar {
+
+    /* Main Content Container */
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 14px 16px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .view {
       display: none;
+      flex-direction: column;
+      gap: 14px;
     }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
+
+    .view.active {
+      display: flex;
     }
-    /* Force iOS Safari date input & parent containers to respect column width */
-form div, .grid, [style*="grid"], [style*="flex"] {
-  min-width: 0;
-}
-input[type="date"] {
-  -webkit-appearance: none;
-  appearance: none;
-  width: 100% !important;
-  min-width: 0 !important;
-  max-width: 100% !important;
-  display: block !important;
-  overflow: hidden;
-}
-@media (max-width: 480px) {
-  input[type="date"] {
-    font-size: 14px !important;
-    padding-left: 10px !important;
-    padding-right: 10px !important;
-  }
-}
-    /* Force all spec rows & monospace values in Specs & Docs to wrap cleanly */
-#specs-view *, [id*="spec"] *, [class*="spec"] *, .card * {
-  min-width: 0 !important;
-  max-width: 100% !important;
-  white-space: normal !important;
-  overflow-wrap: break-word !important;
-  word-break: break-word !important;
-}
 
-/* Stack label above value on narrow screens for long fluid specs */
-@media (max-width: 480px) {
-  #specs-view [class*="row"], [id*="spec"] [class*="row"], .spec-item {
-    flex-wrap: wrap !important;
-    gap: 4px !important;
-  }
-}
+    /* Cards */
+    .card {
+      background: linear-gradient(180deg, rgba(16, 31, 24, 0.92), rgba(10, 20, 15, 0.96));
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      overflow: hidden;
+    }
 
-/* Clean frosted bottom navigation bar */
-nav, [role="navigation"], footer nav, .bottom-nav, [class*="bottom-nav"], [class*="tab-bar"] {
-  position: fixed !important;
-  left: 0 !important;
-  right: 0 !important;
-  bottom: 0 !important;
-  background: rgba(11, 20, 16, 0.9) !important;
-  backdrop-filter: blur(16px) saturate(150%) !important;
-  -webkit-backdrop-filter: blur(16px) saturate(150%) !important;
-  border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
-  padding-bottom: max(8px, env(safe-area-inset-bottom)) !important;
-  box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.35) !important;
-  z-index: 50 !important;
-}
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .link-btn {
+      background: none;
+      border: none;
+      color: var(--mono-accent);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 4px 6px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* Vehicle Hero Card */
+    .hero-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .paint-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      color: var(--mono-accent);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      padding: 5px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .paint-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #1e3328;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+    }
+
+    .hero-title {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-trim {
+      margin: 4px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .plate-box {
+      background: #f4f6f5;
+      color: #0b1410;
+      border-radius: 10px;
+      padding: 6px 10px;
+      text-align: center;
+      border: 2px solid #cbd5e1;
+      flex-shrink: 0;
+    }
+
+    .plate-state {
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      display: block;
+    }
+
+    .plate-num {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 14px;
+      font-weight: 800;
+      display: block;
+    }
+
+    .vin-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid var(--border);
+      margin-bottom: 10px;
+      cursor: pointer;
+    }
+
+    .vin-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+
+    .vin-value {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      overflow-wrap: anywhere;
+    }
+
+    .odo-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px;
+      border-radius: 12px;
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+
+    .odo-value {
+      font-size: 20px;
+      font-weight: 800;
+      margin-top: 2px;
+    }
+
+    .odo-value span {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    /* Action Buttons */
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text);
+      background: var(--surface-2);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #04130d;
+      border-color: transparent;
+      font-weight: 700;
+    }
+
+    .btn-outline-accent {
+      background: var(--accent-soft);
+      border-color: var(--border-strong);
+      color: var(--mono-accent);
+    }
+
+    .btn-sm {
+      padding: 7px 12px;
+      font-size: 12px;
+      border-radius: 10px;
+    }
+
+    .btn-block {
+      width: 100%;
+      padding: 12px 14px;
+      font-size: 14px;
+    }
+
+    /* Interval & Log Items */
+    .item-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .row-card {
+      background: rgba(0, 0, 0, 0.25);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .row-main {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .status-chip {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--warn-soft);
+      color: #fbbf24;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      margin-right: 6px;
+    }
+
+    .item-title {
+      font-size: 14px;
+      font-weight: 700;
+      margin-top: 6px;
+      overflow-wrap: break-word;
+    }
+
+    .item-meta {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 3px;
+      overflow-wrap: break-word;
+    }
+
+    /* Filter Chips & Tabs */
+    .seg-tabs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      background: var(--surface);
+      padding: 5px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+
+    .seg-btn {
+      background: transparent;
+      border: none;
+      border-radius: 10px;
+      padding: 9px 10px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .seg-btn.active {
+      background: var(--accent-soft);
+      color: var(--mono-accent);
+      border: 1px solid var(--border-strong);
+    }
+
+    .chip-scroll {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .filter-chip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .filter-chip.active {
+      background: var(--accent);
+      color: #04130d;
+      border-color: transparent;
+    }
+
+    .log-card {
+      background: rgba(0, 0, 0, 0.25);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .log-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .log-badge {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      color: var(--mono-accent);
+      text-transform: uppercase;
+    }
+
+    .log-parts {
+      background: rgba(255, 255, 255, 0.04);
+      border-radius: 9px;
+      padding: 8px 10px;
+      font-size: 12px;
+      color: var(--text);
+      overflow-wrap: break-word;
+    }
+
+    /* Specs & Docs: clean wrapping on iOS */
+    .spec-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .spec-row {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(0, 0, 0, 0.25);
+      border: 1px solid var(--border);
+    }
+
+    .spec-label {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+      white-space: normal;
+      overflow-wrap: break-word;
+      word-break: break-word;
+    }
+
+    .spec-value-wrap {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .spec-value {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 13px;
+      line-height: 1.4;
+      color: var(--mono-accent);
+      white-space: normal;
+      overflow-wrap: break-word;
+      word-break: break-word;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .copy-btn {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 8px;
+      padding: 4px 8px;
+      font-size: 11px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* Clean iOS Bottom Navigation Bar */
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 40;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 4px;
+      padding: 6px 8px calc(8px + env(safe-area-inset-bottom));
+      background: rgba(10, 20, 15, 0.88);
+      backdrop-filter: blur(16px) saturate(150%);
+      -webkit-backdrop-filter: blur(16px) saturate(150%);
+      border-top: 1px solid rgba(255, 255, 255, 0.09);
+      box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.4);
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 12px;
+      padding: 6px 4px;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-size: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .nav-btn.active {
+      color: var(--mono-accent);
+      background: rgba(16, 185, 129, 0.14);
+      border-color: rgba(110, 231, 183, 0.25);
+    }
+
+    /* Modal & Form Inputs (iOS Safari safe) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 540px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: #0d1913;
+      border: 1px solid var(--border-strong);
+      border-radius: 20px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-head h3 {
+      margin: 0;
+      font-size: 17px;
+    }
+
+    .close-btn {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 999px;
+      width: 30px;
+      height: 30px;
+      cursor: pointer;
+    }
+
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-width: 0;
+    }
+
+    .field label {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      min-width: 0;
+      max-width: 100%;
+      padding: 10px 11px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: rgba(0, 0, 0, 0.35);
+      color: var(--text);
+      font-size: 15px;
+      font-family: inherit;
+    }
+
+    input[type="date"] {
+      -webkit-appearance: none;
+      appearance: none;
+      display: block;
+      width: 100%;
+      min-width: 0;
+      max-width: 100%;
+      font-size: 14px;
+      line-height: 1.3;
+    }
+
+    .toast {
+      position: fixed;
+      top: calc(64px + env(safe-area-inset-top));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 80;
+      background: var(--accent);
+      color: #04130d;
+      font-weight: 700;
+      font-size: 12px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
   </style>
 </head>
-<body class="min-h-screen antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon">PG</div>
+      <div class="brand-info">
+        <div class="brand-title-row">
+          <span class="brand-title">Pathfinder Garage</span>
+          <span class="badge-4wd">4WD</span>
+        </div>
+        <div class="brand-sub" id="headerSub">2022 Platinum · Obsidian Green</div>
+      </div>
+    </div>
+    <button class="odo-pill" id="headerOdoBtn" onclick="openOdoModal()">
+      <span id="headerOdoText">87,447 mi</span>
+    </button>
+  </header>
 
-  <!-- Toast Notification Banner -->
-  <div id="toast" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-200 translate-y-[-10px]">
-    <div class="bg-emerald-950/95 border border-emerald-400/40 text-emerald-100 px-4 py-2.5 rounded-full shadow-2xl flex items-center gap-2 text-xs font-semibold backdrop-blur-md">
-      <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i>
-      <span id="toast-msg">Copied to clipboard</span>
+  <div class="toast" id="toast">Copied</div>
+
+  <main class="container">
+    <!-- DASHBOARD -->
+    <section class="view active" id="view-dashboard">
+      <div class="card">
+        <div class="paint-tag">
+          <span class="paint-dot"></span>
+          <span id="heroPaint">Obsidian Green Pearl (DAN)</span>
+        </div>
+        <div class="hero-top">
+          <div>
+            <h1 class="hero-title" id="heroTitle">2022 Nissan Pathfinder</h1>
+            <p class="hero-trim" id="heroTrim">Platinum 4WD · 3.5L VQ35DD V6 · 9-Speed Auto</p>
+          </div>
+          <div class="plate-box">
+            <span class="plate-state">NEVADA</span>
+            <span class="plate-num" id="heroPlate">JER4L</span>
+          </div>
+        </div>
+
+        <div class="vin-box" onclick="copyText(state.vehicle.vin, 'VIN copied')">
+          <div>
+            <div class="vin-label">VIN (Tap to Copy)</div>
+            <div class="vin-value" id="heroVin">5N1DR3DK9NC255719</div>
+          </div>
+          <span class="copy-btn">Copy</span>
+        </div>
+
+        <div class="odo-row">
+          <div>
+            <div class="vin-label">Current Odometer</div>
+            <div class="odo-value"><span id="heroOdo">87,447</span> <span>miles</span></div>
+          </div>
+          <button class="btn btn-outline-accent btn-sm" onclick="openOdoModal()">Update</button>
+        </div>
+
+        <div class="quick-grid">
+          <button class="btn btn-primary" onclick="openServiceModal()">+ Log Service</button>
+          <button class="btn" onclick="openFuelModal()">Log Fuel</button>
+          <button class="btn" onclick="switchTab('mods')">Mods</button>
+          <button class="btn" onclick="switchTab('specs')">Specs</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Upcoming Maintenance &amp; Alerts</h2>
+          <button class="link-btn" onclick="switchTab('intervals')">All Intervals →</button>
+        </div>
+        <div class="item-list" id="dashboardIntervals"></div>
+      </div>
+    </section>
+
+    <!-- LOG & FUEL -->
+    <section class="view" id="view-log">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Service History &amp; Fuel</h2>
+            <div class="brand-sub">Complete digital maintenance &amp; fill-up logbook</div>
+          </div>
+          <button class="btn btn-primary btn-sm" onclick="openServiceModal()">+ Add Service</button>
+        </div>
+
+        <div class="seg-tabs" style="margin-bottom: 12px;">
+          <button class="seg-btn active" id="subtabMaintenance" onclick="setLogSubtab('maintenance')">Maintenance Log (<span id="maintCount">0</span>)</button>
+          <button class="seg-btn" id="subtabFuel" onclick="setLogSubtab('fuel')">Fuel &amp; MPG (<span id="fuelCount">0</span>)</button>
+        </div>
+
+        <div id="maintenancePanel">
+          <div class="chip-scroll" id="categoryChips" style="margin-bottom: 12px;"></div>
+          <div class="item-list" id="maintenanceList"></div>
+        </div>
+
+        <div id="fuelPanel" style="display: none;">
+          <button class="btn btn-primary btn-block" style="margin-bottom: 12px;" onclick="openFuelModal()">+ Log Fuel Fill-Up</button>
+          <div class="item-list" id="fuelList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERVALS -->
+    <section class="view" id="view-intervals">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Maintenance Intervals</h2>
+        </div>
+        <div class="item-list" id="allIntervalsList"></div>
+      </div>
+    </section>
+
+    <!-- MODS & PARTS -->
+    <section class="view" id="view-mods">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Modifications &amp; Outfitting</h2>
+          <button class="btn btn-primary btn-sm" onclick="openModModal()">+ Add Mod</button>
+        </div>
+        <div class="item-list" id="modsList"></div>
+      </div>
+    </section>
+
+    <!-- SPECS & DOCS -->
+    <section class="view" id="view-specs">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Quick Reference Parts</h2>
+        </div>
+        <div class="spec-list" id="partsSpecsList"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Fluids &amp; Capacities</h2>
+        </div>
+        <div class="spec-list" id="fluidsSpecsList"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Wheels, Tires &amp; Torque Specs</h2>
+        </div>
+        <div class="spec-list" id="wheelsSpecsList"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Data Backup &amp; Restore</h2>
+        </div>
+        <div class="form-grid-2">
+          <button class="btn btn-outline-accent" onclick="exportJson()">JSON Backup</button>
+          <label class="btn" style="margin: 0;">
+            Restore JSON
+            <input type="file" accept="application/json" style="display: none;" onchange="importJson(event)" />
+          </label>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- BOTTOM NAV -->
+  <nav class="bottom-nav" aria-label="Primary Navigation">
+    <button class="nav-btn active" data-tab="dashboard" onclick="switchTab('dashboard')">
+      <span>Dashboard</span>
+    </button>
+    <button class="nav-btn" data-tab="log" onclick="switchTab('log')">
+      <span>Log &amp; Fuel</span>
+    </button>
+    <button class="nav-btn" data-tab="intervals" onclick="switchTab('intervals')">
+      <span>Intervals</span>
+    </button>
+    <button class="nav-btn" data-tab="mods" onclick="switchTab('mods')">
+      <span>Mods &amp; Parts</span>
+    </button>
+    <button class="nav-btn" data-tab="specs" onclick="switchTab('specs')">
+      <span>Specs &amp; Docs</span>
+    </button>
+  </nav>
+
+  <!-- SERVICE MODAL -->
+  <div class="modal-backdrop" id="serviceModal">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3>Log Maintenance or Repair</h3>
+        <button class="close-btn" onclick="closeModal('serviceModal')">✕</button>
+      </div>
+      <div class="field">
+        <label for="svcTitle">Service Title *</label>
+        <input type="text" id="svcTitle" placeholder="e.g., 0W-20 Oil & Filter Change" />
+      </div>
+      <div class="form-grid-2">
+        <div class="field">
+          <label for="svcDate">Date</label>
+          <input type="date" id="svcDate" />
+        </div>
+        <div class="field">
+          <label for="svcOdo">Odometer (mi)</label>
+          <input type="number" id="svcOdo" inputmode="numeric" />
+        </div>
+      </div>
+      <div class="form-grid-2">
+        <div class="field">
+          <label for="svcCategory">Category</label>
+          <select id="svcCategory">
+            <option value="Inspection">Inspection</option>
+            <option value="Battery/Electrical">Battery/Electrical</option>
+            <option value="Oil & Filter">Oil &amp; Filter</option>
+            <option value="Fluids">Fluids</option>
+            <option value="Brakes & Tires">Brakes &amp; Tires</option>
+            <option value="DIY">DIY</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="svcCost">Total Cost ($)</label>
+          <input type="number" step="0.01" id="svcCost" inputmode="decimal" placeholder="0.00" />
+        </div>
+      </div>
+      <div class="form-grid-2">
+        <div class="field">
+          <label for="svcBy">Performed By</label>
+          <select id="svcBy">
+            <option value="DIY (Self)">DIY (Self)</option>
+            <option value="Shop">Shop</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="svcShop">Shop Name (if applicable)</label>
+          <input type="text" id="svcShop" placeholder="e.g., Rob Green Nissan" />
+        </div>
+      </div>
+      <div class="field">
+        <label for="svcParts">Parts &amp; Fluids Used</label>
+        <input type="text" id="svcParts" placeholder="e.g., 5.4 qts 0W-20 + OEM 15208-65F0E" />
+      </div>
+      <div class="field">
+        <label for="svcNotes">Notes</label>
+        <textarea id="svcNotes" rows="2" placeholder="Torque specs, observations, warranty notes..."></textarea>
+      </div>
+      <button class="btn btn-primary btn-block" onclick="saveService()">Save Service Record</button>
     </div>
   </div>
 
-  <!-- Top App Bar -->
-  <header class="sticky top-0 z-30 bg-[#0A0F0C]/90 backdrop-blur-md border-b border-emerald-500/15">
-    <div class="max-w-4xl mx-auto px-4 h-14 flex items-center justify-between">
-      <div class="flex items-center gap-2.5">
-        <div class="w-8 h-8 rounded-xl hero-gradient border border-emerald-400/30 flex items-center justify-center shadow-inner">
-          <i data-lucide="shield-check" class="w-4 h-4 text-emerald-400"></i>
+  <!-- ODOMETER MODAL -->
+  <div class="modal-backdrop" id="odoModal">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3>Update Odometer</h3>
+        <button class="close-btn" onclick="closeModal('odoModal')">✕</button>
+      </div>
+      <div class="field">
+        <label for="odoInput">Current Odometer (miles)</label>
+        <input type="number" id="odoInput" inputmode="numeric" />
+      </div>
+      <button class="btn btn-primary btn-block" onclick="saveOdo()">Save Mileage</button>
+    </div>
+  </div>
+
+  <!-- FUEL MODAL -->
+  <div class="modal-backdrop" id="fuelModal">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3>Log Fuel Fill-Up</h3>
+        <button class="close-btn" onclick="closeModal('fuelModal')">✕</button>
+      </div>
+      <div class="form-grid-2">
+        <div class="field">
+          <label for="fuelDate">Date</label>
+          <input type="date" id="fuelDate" />
         </div>
-        <div>
-          <div class="flex items-center gap-1.5">
-            <h1 class="text-sm font-bold tracking-tight text-white">Pathfinder Garage</h1>
-            <span class="text-[10px] font-mono uppercase px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/25">4WD</span>
-          </div>
-          <p class="text-[11px] text-zinc-400 leading-none">2022 Platinum · Obsidian Green</p>
+        <div class="field">
+          <label for="fuelOdo">Odometer (mi)</label>
+          <input type="number" id="fuelOdo" inputmode="numeric" />
         </div>
       </div>
-
-      <div class="flex items-center gap-2">
-        <button onclick="openOdometerModal()" class="flex items-center gap-1.5 bg-obsidian-800/90 hover:bg-obsidian-700 active:scale-95 transition border border-emerald-400/25 px-2.5 py-1.5 rounded-xl text-xs font-mono font-semibold text-emerald-200">
-          <i data-lucide="gauge" class="w-3.5 h-3.5 text-emerald-400"></i>
-          <span id="header-odo">87,447</span>
-          <span class="text-[10px] text-emerald-400/80">mi</span>
-        </button>
+      <div class="form-grid-2">
+        <div class="field">
+          <label for="fuelGallons">Gallons</label>
+          <input type="number" step="0.001" id="fuelGallons" inputmode="decimal" />
+        </div>
+        <div class="field">
+          <label for="fuelTotal">Total Cost ($)</label>
+          <input type="number" step="0.01" id="fuelTotal" inputmode="decimal" />
+        </div>
       </div>
+      <button class="btn btn-primary btn-block" onclick="saveFuel()">Save Fill-Up</button>
     </div>
-  </header>
+  </div>
 
-  <!-- Main Content Container -->
-  <main id="app-content" class="max-w-4xl mx-auto px-4 pt-4 pb-safe space-y-5">
-    <!-- Dynamic tab views rendered by JS -->
-  </main>
-
-  <!-- Bottom Mobile / Desktop Navigation Bar -->
-  <nav class="fixed bottom-0 inset-x-0 z-40 bg-[#0D1310]/95 backdrop-blur-lg border-t border-emerald-500/15 bottom-nav-safe">
-    <div class="max-w-4xl mx-auto grid grid-cols-5 h-16 px-1">
-      <button onclick="switchTab('dashboard')" data-tab="dashboard" class="nav-btn flex flex-col items-center justify-center gap-1 text-emerald-400 transition">
-        <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
-        <span class="text-[10px] font-semibold">Dashboard</span>
-      </button>
-      <button onclick="switchTab('service')" data-tab="service" class="nav-btn flex flex-col items-center justify-center gap-1 text-zinc-400 hover:text-zinc-200 transition">
-        <i data-lucide="wrench" class="w-5 h-5"></i>
-        <span class="text-[10px] font-medium">Log & Fuel</span>
-      </button>
-      <button onclick="switchTab('intervals')" data-tab="intervals" class="nav-btn flex flex-col items-center justify-center gap-1 text-zinc-400 hover:text-zinc-200 transition relative">
-        <i data-lucide="calendar-clock" class="w-5 h-5"></i>
-        <span class="text-[10px] font-medium">Intervals</span>
-        <span id="nav-alert-dot" class="hidden absolute top-2.5 right-1/3 w-2 h-2 rounded-full bg-amber-400"></span>
-      </button>
-      <button onclick="switchTab('mods')" data-tab="mods" class="nav-btn flex flex-col items-center justify-center gap-1 text-zinc-400 hover:text-zinc-200 transition">
-        <i data-lucide="sparkles" class="w-5 h-5"></i>
-        <span class="text-[10px] font-medium">Mods & Parts</span>
-      </button>
-      <button onclick="switchTab('specs')" data-tab="specs" class="nav-btn flex flex-col items-center justify-center gap-1 text-zinc-400 hover:text-zinc-200 transition">
-        <i data-lucide="book-open-check" class="w-5 h-5"></i>
-        <span class="text-[10px] font-medium">Specs & Docs</span>
-      </button>
-    </div>
-  </nav>
-
-  <!-- Modal Backdrop & Container -->
-  <div id="modal-backdrop" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden items-end sm:items-center justify-center p-0 sm:p-4" onclick="closeModalOnBackdrop(event)">
-    <div id="modal-box" class="w-full sm:max-w-lg bg-[#121915] border border-emerald-500/25 rounded-t-3xl sm:rounded-3xl max-h-[90vh] overflow-y-auto shadow-2xl p-5 space-y-4">
-      <!-- Modal content injected here -->
+  <!-- MOD MODAL -->
+  <div class="modal-backdrop" id="modModal">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3>Add Modification / Part</h3>
+        <button class="close-btn" onclick="closeModal('modModal')">✕</button>
+      </div>
+      <div class="field">
+        <label for="modName">Item Name *</label>
+        <input type="text" id="modName" placeholder="e.g., Diode Dynamics LED Turn Signals" />
+      </div>
+      <div class="field">
+        <label for="modNotes">Details / Specs</label>
+        <input type="text" id="modNotes" placeholder="e.g., Switchback / Amber, installed at 87,447 mi" />
+      </div>
+      <button class="btn btn-primary btn-block" onclick="saveMod()">Save Item</button>
     </div>
   </div>
 
   <script>
-    // =========================================================================
-    // 1. INLINE PWA MANIFEST SETUP (Single-File Offline/Home Screen Ready)
-    // =========================================================================
-    (function setupManifest() {
-      try {
-        const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#1E3328"/><circle cx="256" cy="256" r="170" fill="none" stroke="#34D399" stroke-width="24"/><text x="256" y="285" font-family="sans-serif" font-weight="800" font-size="140" fill="#ECFDF5" text-anchor="middle">PF</text></svg>`;
-        const iconUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(iconSvg);
-        const manifest = {
-          name: 'Pathfinder Garage — 2022 Platinum 4WD',
-          short_name: 'Pathfinder',
-          description: 'Complete digital garage, maintenance log, intervals, tire tracker & specs for 2022 Nissan Pathfinder Platinum 4WD.',
-          start_url: '.',
-          display: 'standalone',
-          background_color: '#0A0F0C',
-          theme_color: '#14241C',
-          icons: [
-            { src: iconUrl, sizes: '192x192', type: 'image/svg+xml' },
-            { src: iconUrl, sizes: '512x512', type: 'image/svg+xml' }
-          ]
-        };
-        const blob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
-        document.getElementById('pwa-manifest').setAttribute('href', URL.createObjectURL(blob));
-      } catch (e) {
-        console.warn('Manifest setup skipped:', e);
-      }
-    })();
-
-    // =========================================================================
-    // 2. DEFAULT DATA & STATE MANAGEMENT (localStorage + Backup/Restore)
-    // =========================================================================
     const STORAGE_KEY = 'pathfinder_garage_v1';
 
     const DEFAULT_STATE = {
-      activeTab: 'dashboard',
-      serviceFilter: 'All',
-      serviceSubView: 'logs', // 'logs' | 'fuel'
-      specsSearch: '',
       vehicle: {
         year: 2022,
         make: 'Nissan',
         model: 'Pathfinder',
-        trim: 'Platinum 4WD',
-        colorName: 'Obsidian Green Pearl',
-        paintCode: 'DAN',
-        paintHex: '#1E3328',
-        vin: '5N1DR3DK9NC255719',
+        trim: 'Platinum 4WD · 3.5L VQ35DD V6 · 9-Speed Auto',
+        paint: 'Obsidian Green Pearl (DAN)',
         plate: 'JER4L',
-        plateNote: 'Nevada Custom Las Vegas Raiders Plate',
-        odometer: 87447,
-        purchaseDate: '2026-12-01',
-        purchaseSource: 'Carvana',
-        basePrice: 26417.54,
-        totalPrice: 27672.54,
-        ppiDate: '2026-12-03',
-        ppiShop: 'Rob Green Nissan (Twin Falls, ID)',
-        dmvRenewalDate: '2027-12-15',
-        tempPermitExp: '2027-02-28',
+        vin: '5N1DR3DK9NC255719',
+        odometer: 87447
       },
-      tires: {
-        model: '255/50R20 All-Season (Current Set)',
-        size: '255/50R20',
-        coldPsi: 33,
-        lugTorque: '83 ft-lbs (113 Nm)',
-        installedOdo: 87447,
-        lastRotationOdo: 87447,
-        corners: {
-          FL: { tread: 8, psi: 33 },
-          FR: { tread: 8, psi: 33 },
-          RL: { tread: 8, psi: 33 },
-          RR: { tread: 8, psi: 33 }
-        }
-      },
-      serviceLogs: [
+      intervals: [
+        { id: 'i1', title: '90,000-Mile Major Service & Fluid Package', dueMiles: 90000, targetDate: 'Jun 1, 2027', done: false },
+        { id: 'i2', title: 'Engine Oil & Filter Change (Severe / Mountain)', dueMiles: 90000, targetDate: 'Apr 15, 2027', done: false },
+        { id: 'i3', title: 'In-Cabin Microfilter Replacement (DIY)', dueMiles: 90000, targetDate: 'Dec 20, 2026', done: false }
+      ],
+      services: [
         {
-          id: 'srv-2',
-          date: '2026-12-03',
-          odometer: 87447,
+          id: 's1',
           title: 'Pre-Purchase Inspection (PPI)',
+          date: '2026-12-03',
+          displayDate: 'Dec 3, 2026',
+          odometer: 87447,
           category: 'Inspection',
-          performedByType: 'Shop',
-          shopName: 'Rob Green Nissan (Twin Falls, ID)',
+          by: 'Shop',
+          shop: 'Rob Green Nissan (Twin Falls, ID)',
           cost: 0,
           parts: 'Full multi-point diagnostic, suspension, brake & fluid check',
-          notes: 'Post-Carvana delivery inspection completed at Rob Green Nissan. Baseline odometer verified at 87,447 mi.',
-          receiptImg: ''
+          notes: 'Post-Carvana delivery inspection completed at Rob Green Nissan. Baseline odometer verified at 87,447 mi.'
         },
         {
-          id: 'srv-1',
-          date: '2026-12-01',
-          odometer: 87200,
+          id: 's2',
           title: 'Vehicle Delivery & Baseline Check',
+          date: '2026-12-01',
+          displayDate: 'Dec 1, 2026',
+          odometer: 87200,
           category: 'Inspection',
-          performedByType: 'Shop',
-          shopName: 'Carvana Delivery',
+          by: 'Shop',
+          shop: 'Carvana Delivery',
           cost: 0,
           parts: 'Temporary Operating Permit (valid through 02/28/2027)',
-          notes: '2022 Nissan Pathfinder Platinum V6 4WD delivered. Base price $26,417.54 ($27,672.54 total).',
-          receiptImg: ''
+          notes: '2022 Nissan Pathfinder Platinum V6 4WD delivered. Base price $26,417.54 ($27,672.54 total).'
         }
       ],
-      fuelLogs: [],
-      intervals: [
-        {
-          id: 'int-90k',
-          name: '90,000-Mile Major Service & Fluid Package',
-          category: 'Transmission/4WD Fluids',
-          intervalMiles: 30000,
-          intervalMonths: 36,
-          lastDoneOdo: 60000,
-          lastDoneDate: '2025-06-01',
-          nextDueOdo: 90000,
-          nextDueDate: '2027-06-01',
-          specs: 'Nissan Matic P ATF, 0W-20 Oil/Filter, Engine & Cabin Filters, CR2032 Fob Battery, Brake/Belt/Driveshaft & Diff Check',
-          priority: 'high'
-        },
-        {
-          id: 'int-oil',
-          name: 'Engine Oil & Filter Change (Severe / Mountain)',
-          category: 'Oil & Filter',
-          intervalMiles: 5000,
-          intervalMonths: 6,
-          lastDoneOdo: 85000,
-          lastDoneDate: '2026-10-15',
-          nextDueOdo: 90000,
-          nextDueDate: '2027-04-15',
-          specs: '5.1–5.4 qts 0W-20 Full Synthetic (API SP) + OEM Filter 15208-65F0E + Crush Washer 11026-JA00A',
-          priority: 'normal'
-        },
-        {
-          id: 'int-tire',
-          name: 'Tire Rotation & Balance Check',
-          category: 'Tires/Alignment',
-          intervalMiles: 5000,
-          intervalMonths: 6,
-          lastDoneOdo: 87447,
-          lastDoneDate: '2026-12-03',
-          nextDueOdo: 92447,
-          nextDueDate: '2027-06-03',
-          specs: '255/50R20 | 33 PSI Cold | Torque Lug Nuts to 83 ft-lbs (113 Nm)',
-          priority: 'normal'
-        },
-        {
-          id: 'int-cabin',
-          name: 'In-Cabin Microfilter Replacement (DIY)',
-          category: 'Filters',
-          intervalMiles: 15000,
-          intervalMonths: 12,
-          lastDoneOdo: 75000,
-          lastDoneDate: '2026-04-01',
-          nextDueOdo: 90000,
-          nextDueDate: '2027-04-01',
-          specs: 'OEM Part # 27277-6TA0A (Behind glovebox)',
-          priority: 'normal'
-        },
-        {
-          id: 'int-air',
-          name: 'Engine Air Filter Replacement (DIY)',
-          category: 'Filters',
-          intervalMiles: 30000,
-          intervalMonths: 24,
-          lastDoneOdo: 60000,
-          lastDoneDate: '2025-06-01',
-          nextDueOdo: 90000,
-          nextDueDate: '2027-06-01',
-          specs: 'OEM Part # 16546-6TA0A (Inspect every 15k in dusty NV conditions)',
-          priority: 'normal'
-        },
-        {
-          id: 'int-4wd',
-          name: 'Transfer Case & Rear Differential Fluid (4WD)',
-          category: 'Transmission/4WD Fluids',
-          intervalMiles: 30000,
-          intervalMonths: 24,
-          lastDoneOdo: 60000,
-          lastDoneDate: '2025-06-01',
-          nextDueOdo: 90000,
-          nextDueDate: '2027-06-01',
-          specs: 'Transfer Case: Nissan ATF D3M / Matic D | Rear Diff: GL-5 80W-90',
-          priority: 'normal'
-        },
-        {
-          id: 'int-atf',
-          name: '9-Speed Automatic Transmission Fluid (ZF 9HP)',
-          category: 'Transmission/4WD Fluids',
-          intervalMiles: 60000,
-          intervalMonths: 48,
-          lastDoneOdo: 30000,
-          lastDoneDate: '2024-01-01',
-          nextDueOdo: 90000,
-          nextDueDate: '2028-01-01',
-          specs: 'Nissan Matic P ATF (Drain & fill — critical for ZF 9-speed longevity)',
-          priority: 'normal'
-        },
-        {
-          id: 'int-brake',
-          name: 'Brake Fluid Flush',
-          category: 'Brakes',
-          intervalMiles: 20000,
-          intervalMonths: 24,
-          lastDoneOdo: 70000,
-          lastDoneDate: '2025-12-01',
-          nextDueOdo: 90000,
-          nextDueDate: '2027-12-01',
-          specs: 'Genuine Nissan Super Heavy Duty DOT 3 Brake Fluid',
-          priority: 'normal'
-        },
-        {
-          id: 'int-plugs',
-          name: 'Iridium Spark Plugs & Engine Coolant',
-          category: 'Other',
-          intervalMiles: 105000,
-          intervalMonths: 84,
-          lastDoneOdo: 0,
-          lastDoneDate: '2022-01-01',
-          nextDueOdo: 105000,
-          nextDueDate: '2029-01-01',
-          specs: 'OEM Iridium Spark Plugs + Nissan Long Life Blue Antifreeze/Coolant (50/50)',
-          priority: 'normal'
-        }
-      ],
+      fuel: [],
       mods: [
-        {
-          id: 'mod-plate',
-          name: 'Custom Nevada Las Vegas Raiders Plates ("JER4L")',
-          category: 'Exterior & Registration',
-          status: 'Ordered',
-          cost: 0,
-          notes: 'DMV registration packet pending post-Carvana 7-day window. Temp operating permit good through Feb 28, 2027.'
-        },
-        {
-          id: 'mod-turn',
-          name: 'Diode Dynamics LED Turn Signal Bulbs',
-          category: 'Lighting',
-          status: 'Planned',
-          cost: 0,
-          notes: 'Upgrade factory halogen turn signals to crisp amber/switchback LEDs with built-in load resistors.'
-        },
-        {
-          id: 'mod-hitch',
-          name: 'Diode Dynamics HitchMount Reverse Light',
-          category: 'Lighting',
-          status: 'Planned',
-          cost: 0,
-          notes: '2-inch receiver high-output LED reverse light + 4th brake light functionality (plug-and-play 7-pin harness).'
-        },
-        {
-          id: 'mod-proclip',
-          name: 'ProClip Vehicle-Specific Phone Mount',
-          category: 'Interior & Tech',
-          status: 'Planned',
-          cost: 0,
-          notes: '2022 Pathfinder center dash mount base + MagSafe/adjustable holder.'
-        },
-        {
-          id: 'mod-viofo',
-          name: 'Viofo Dash Cam Setup (Hardwired)',
-          category: 'Interior & Tech',
-          status: 'Planned',
-          cost: 0,
-          notes: 'Front/rear 4K STARVIS 2 dash cam with hardwire kit for parking mode.'
-        },
-        {
-          id: 'mod-tint',
-          name: 'Nano-Ceramic Window Tint (40–45% Front VLT)',
-          category: 'Exterior',
-          status: 'Planned',
-          cost: 0,
-          notes: 'Nevada legal front side window tint (35%+ VLT limit; targeting 40–45% ceramic for heat rejection).'
-        },
-        {
-          id: 'mod-chrome',
-          name: 'Chrome Delete (Shadow Black Satin & Piano Black Gloss HyperDip)',
-          category: 'Exterior',
-          status: 'On Hold',
-          cost: 0,
-          notes: 'On hold until Spring 2027 for warm curing temperatures.'
-        },
-        {
-          id: 'mod-battery',
-          name: 'Group 94R (DIN H7) AGM Battery Upgrade',
-          category: 'Electrical',
-          status: 'Planned',
-          cost: 0,
-          notes: '12V 70Ah+ / 800+ CCA Start-Stop AGM replacement when current battery tests weak.'
-        }
+        { id: 'm1', name: 'Nevada Custom Raiders Plate', notes: 'JER4L — Obsidian Green Pearl Platinum 4WD' }
       ],
-      inventory: [
-        { id: 'inv-1', name: 'OEM Oil Filter (15208-65F0E)', qty: 0, spec: 'Nissan Genuine Spin-On' },
-        { id: 'inv-2', name: 'Drain Plug Crush Washer (11026-JA00A)', qty: 0, spec: 'Copper Crush Washer' },
-        { id: 'inv-3', name: '0W-20 Full Synthetic Oil (Quarts)', qty: 0, spec: 'API SP / ILSAC GF-6A (Need 5.4 qts)' },
-        { id: 'inv-4', name: 'Engine Air Filter (16546-6TA0A)', qty: 0, spec: 'OEM Air Box Element' },
-        { id: 'inv-5', name: 'In-Cabin Microfilter (27277-6TA0A)', qty: 0, spec: 'OEM HVAC Filter' },
-        { id: 'inv-6', name: 'CR2032 Key Fob Battery', qty: 0, spec: '3V Lithium Coin Cell (5-Button Key)' },
-        { id: 'inv-7', name: 'Wiper Blades (26" Driver / 18" Pass / 12" Rear)', qty: 0, spec: 'J-Hook Front / Specialized Rear' }
-      ]
+      specs: {
+        parts: [
+          { label: '12V Battery', value: 'Group 94R (DIN H7) AGM, 70Ah+ (150A Alt)' },
+          { label: 'Key Fob Battery', value: 'CR2032 3V Lithium Coin Cell' },
+          { label: 'Wiper Blade Sizes', value: '26" Driver / 18" Passenger / 12" Rear' },
+          { label: 'Paint Code', value: 'DAN - Obsidian Green Pearl (#1E3328)' }
+        ],
+        fluids: [
+          { label: 'Engine Oil Spec & Capacity', value: '0W-20 Full Synthetic (API SP) · 5.1 qts w/ filter (5.4 qts dry)' },
+          { label: '9-Speed Transmission Fluid', value: 'Nissan Matic P ATF (ZF 9HP)' },
+          { label: 'Transfer Case Fluid (4WD)', value: 'Nissan ATF D3M / Nissan Matic D' },
+          { label: 'Rear Differential Fluid (4WD)', value: 'Nissan Differential Oil Hypoid Super GL-5 80W-90' },
+          { label: 'Engine Coolant', value: 'Nissan Long Life Antifreeze/Coolant (Blue 50/50)' },
+          { label: 'Brake Fluid', value: 'Nissan Super Heavy Duty DOT 3' },
+          { label: 'Fuel Tank & Octane', value: '18.5 Gallons · 87 Octane Regular Unleaded' }
+        ],
+        wheels: [
+          { label: 'Tire Size (Platinum)', value: '255/50R20 All-Season' },
+          { label: 'Wheel Size', value: '20" x 8J Dark-Painted Machined Alloy' },
+          { label: 'Cold Tire Pressure', value: '33 PSI Front / 33 PSI Rear' },
+          { label: 'Wheel Lug Nut Torque', value: '83 ft-lbs (113 Nm)' }
+        ]
+      }
     };
 
     let state = loadState();
+    let activeCategory = 'All';
 
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return structuredClone(DEFAULT_STATE);
-        const parsed = JSON.parse(raw);
-        return {
-          ...structuredClone(DEFAULT_STATE),
-          ...parsed,
-          vehicle: { ...DEFAULT_STATE.vehicle, ...(parsed.vehicle || {}) },
-          tires: {
-            ...DEFAULT_STATE.tires,
-            ...(parsed.tires || {}),
-            corners: { ...DEFAULT_STATE.tires.corners, ...(parsed.tires?.corners || {}) }
-          }
-        };
-      } catch (e) {
-        console.error('Failed to load state:', e);
+        return { ...structuredClone(DEFAULT_STATE), ...JSON.parse(raw) };
+      } catch {
         return structuredClone(DEFAULT_STATE);
       }
     }
 
     function saveState() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      } catch (e) {
-        showToast('Storage warning: receipt image may be too large');
-      }
-      updateHeaderAndBadges();
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      renderAll();
     }
 
-    // =========================================================================
-    // 3. UTILITIES (Formatting, Clipboard, Toast, Calculations)
-    // =========================================================================
-    function fmtNum(n) {
-      return Number(n || 0).toLocaleString('en-US');
-    }
-
-    function fmtCurrency(n) {
-      return Number(n || 0).toLocaleString('en-US', { style: 'currency', currency: 'USD' });
-    }
-
-    function fmtDate(iso) {
-      if (!iso) return '—';
-      const [y, m, d] = iso.split('-');
-      if (!y || !m || !d) return iso;
-      const date = new Date(Number(y), Number(m) - 1, Number(d));
-      return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
-    }
-
-    function daysUntil(iso) {
-      if (!iso) return 999;
-      const now = new Date();
-      now.setHours(0, 0, 0, 0);
-      const [y, m, d] = iso.split('-').map(Number);
-      const target = new Date(y, m - 1, d);
-      return Math.round((target - now) / (1000 * 60 * 60 * 24));
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      setTimeout(() => el.classList.remove('show'), 1600);
     }
 
     function copyText(text, label = 'Copied') {
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select();
-      try {
-        document.execCommand('copy');
-        showToast(`${label}: ${text}`);
-      } catch (e) {
-        showToast('Copy failed');
-      }
-      document.body.removeChild(ta);
+      navigator.clipboard?.writeText(text).catch(() => {});
+      showToast(label);
     }
 
-    let toastTimer;
-    function showToast(msg) {
-      const el = document.getElementById('toast');
-      document.getElementById('toast-msg').textContent = msg;
-      el.classList.remove('opacity-0', 'translate-y-[-10px]');
-      el.classList.add('opacity-100', 'translate-y-0');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        el.classList.add('opacity-0', 'translate-y-[-10px]');
-        el.classList.remove('opacity-100', 'translate-y-0');
-      }, 2400);
-    }
-
-    function getIntervalStatus(item) {
-      const odo = Number(state.vehicle.odometer);
-      const milesLeft = item.nextDueOdo - odo;
-      const daysLeft = daysUntil(item.nextDueDate);
-
-      if (milesLeft <= 0 || daysLeft <= 0) {
-        return { level: 'overdue', label: 'DUE NOW', milesLeft, daysLeft, badgeClass: 'bg-rose-500/20 text-rose-300 border-rose-500/40', barClass: 'bg-rose-500' };
-      }
-      if (milesLeft <= 3000 || daysLeft <= 45) {
-        return { level: 'soon', label: 'DUE SOON', milesLeft, daysLeft, badgeClass: 'bg-amber-500/20 text-amber-300 border-amber-500/40', barClass: 'bg-amber-400' };
-      }
-      return { level: 'good', label: 'ON TRACK', milesLeft, daysLeft, badgeClass: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30', barClass: 'bg-emerald-400' };
-    }
-
-    function calcFuelStats() {
-      if (!state.fuelLogs.length) {
-        return { avgMpg: null, totalFuelCost: 0, totalGallons: 0, lastMpg: null };
-      }
-      const sorted = [...state.fuelLogs].sort((a, b) => a.odometer - b.odometer);
-      let totalFuelCost = 0;
-      let totalGallons = 0;
-      let validMpgs = [];
-
-      sorted.forEach((entry, idx) => {
-        totalFuelCost += Number(entry.totalCost || 0);
-        totalGallons += Number(entry.gallons || 0);
-        if (entry.mpg && Number(entry.mpg) > 0) {
-          validMpgs.push(Number(entry.mpg));
-        } else if (idx > 0 && entry.fullTank && entry.odometer > sorted[idx - 1].odometer && entry.gallons > 0) {
-          const miles = entry.odometer - sorted[idx - 1].odometer;
-          validMpgs.push(miles / Number(entry.gallons));
-        }
-      });
-
-      const avgMpg = validMpgs.length ? (validMpgs.reduce((a, b) => a + b, 0) / validMpgs.length) : null;
-      const lastMpg = validMpgs.length ? validMpgs[validMpgs.length - 1] : null;
-      return { avgMpg, totalFuelCost, totalGallons, lastMpg };
-    }
-
-    // =========================================================================
-    // 4. NAVIGATION & HEADER SYNC
-    // =========================================================================
     function switchTab(tab) {
-      state.activeTab = tab;
-      saveState();
-      render();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function updateHeaderAndBadges() {
-      document.getElementById('header-odo').textContent = fmtNum(state.vehicle.odometer);
-
-      document.querySelectorAll('.nav-btn').forEach(btn => {
-        const isActive = btn.dataset.tab === state.activeTab;
-        btn.classList.toggle('text-emerald-400', isActive);
-        btn.classList.toggle('text-zinc-400', !isActive);
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      document.getElementById(`view-${tab}`).classList.add('active');
+      document.querySelectorAll('.nav-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.tab === tab);
       });
-
-      const dueCount = state.intervals.filter(i => getIntervalStatus(i).level !== 'good').length;
-      const dot = document.getElementById('nav-alert-dot');
-      if (dot) dot.classList.toggle('hidden', dueCount === 0);
+      window.scrollTo({ top: 0, behavior: 'instant' });
     }
 
-    // =========================================================================
-    // 5. TAB RENDERERS
-    // =========================================================================
-    function render() {
-      updateHeaderAndBadges();
-      const container = document.getElementById('app-content');
-      switch (state.activeTab) {
-        case 'dashboard':
-          container.innerHTML = renderDashboard();
-          break;
-        case 'service':
-          container.innerHTML = renderServiceTab();
-          break;
-        case 'intervals':
-          container.innerHTML = renderIntervalsTab();
-          break;
-        case 'mods':
-          container.innerHTML = renderModsTab();
-          break;
-        case 'specs':
-          container.innerHTML = renderSpecsTab();
-          break;
-      }
-      lucide.createIcons();
+    function setLogSubtab(sub) {
+      const isMaint = sub === 'maintenance';
+      document.getElementById('subtabMaintenance').classList.toggle('active', isMaint);
+      document.getElementById('subtabFuel').classList.toggle('active', !isMaint);
+      document.getElementById('maintenancePanel').style.display = isMaint ? 'block' : 'none';
+      document.getElementById('fuelPanel').style.display = isMaint ? 'none' : 'block';
     }
 
-    // -------------------------------------------------------------------------
-    // TAB 1: DASHBOARD
-    // -------------------------------------------------------------------------
-    function renderDashboard() {
-      const v = state.vehicle;
-      const serviceTotal = state.serviceLogs.reduce((acc, s) => acc + Number(s.cost || 0), 0);
-      const modsTotal = state.mods.filter(m => m.status === 'Installed' || m.status === 'Ordered').reduce((acc, m) => acc + Number(m.cost || 0), 0);
-      const fuelStats = calcFuelStats();
-
-      const alerts = state.intervals
-        .map(item => ({ item, status: getIntervalStatus(item) }))
-        .filter(x => x.status.level !== 'good')
-        .sort((a, b) => a.status.milesLeft - b.status.milesLeft);
-
-      const dmvDays = daysUntil(v.dmvRenewalDate);
-      const permitDays = daysUntil(v.tempPermitExp);
-
-      const corners = ['FL', 'FR', 'RL', 'RR'];
-      const cornerLabels = { FL: 'Front Left', FR: 'Front Right', RL: 'Rear Left', RR: 'Rear Right' };
-
-      return `
-        <!-- Hero Vehicle Card -->
-        <section class="hero-gradient rounded-3xl p-5 border border-emerald-400/25 shadow-xl relative overflow-hidden">
-          <div class="flex items-start justify-between gap-3">
-            <div>
-              <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-black/35 border border-emerald-300/20 text-[11px] font-medium text-emerald-200 mb-2">
-                <span class="w-2.5 h-2.5 rounded-full border border-white/40" style="background:${v.paintHex}"></span>
-                <span>${v.colorName} (${v.paintCode})</span>
-              </div>
-              <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight text-white">${v.year} ${v.make} ${v.model}</h2>
-              <p class="text-xs sm:text-sm text-emerald-200/80 font-medium">${v.trim} · 3.5L VQ35DD V6 · 9-Speed Auto</p>
-            </div>
-
-            <!-- Nevada Plate Badge -->
-            <div class="shrink-0 bg-zinc-950/90 border-2 border-zinc-500/60 rounded-xl px-3 py-1.5 text-center shadow-lg">
-              <div class="text-[9px] uppercase tracking-widest text-zinc-400 font-bold">NEVADA</div>
-              <div class="font-mono font-extrabold text-sm sm:text-base tracking-wider text-white">${v.plate}</div>
-            </div>
-          </div>
-
-          <!-- VIN + Odometer Strip -->
-          <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            <button onclick="copyText('${v.vin}', 'VIN Copied')" class="flex items-center justify-between bg-black/35 hover:bg-black/50 active:scale-[0.99] transition border border-white/10 rounded-2xl px-3.5 py-2.5 text-left">
-              <div>
-                <div class="text-[10px] uppercase tracking-wider text-zinc-400 font-semibold">VIN (Tap to Copy)</div>
-                <div class="font-mono text-xs sm:text-sm font-semibold text-zinc-100 tracking-wide">${v.vin}</div>
-              </div>
-              <i data-lucide="copy" class="w-4 h-4 text-emerald-400 shrink-0"></i>
-            </button>
-
-            <button onclick="openOdometerModal()" class="flex items-center justify-between bg-black/35 hover:bg-black/50 active:scale-[0.99] transition border border-emerald-400/25 rounded-2xl px-3.5 py-2.5 text-left">
-              <div>
-                <div class="text-[10px] uppercase tracking-wider text-emerald-300/80 font-semibold">Current Odometer</div>
-                <div class="font-mono text-base sm:text-lg font-extrabold text-white">${fmtNum(v.odometer)} <span class="text-xs font-normal text-zinc-400">miles</span></div>
-              </div>
-              <span class="text-[11px] font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 px-2.5 py-1 rounded-lg">Update</span>
-            </button>
-          </div>
-
-          <!-- Quick Action Row -->
-          <div class="mt-4 grid grid-cols-4 gap-2">
-            <button onclick="openServiceModal()" class="flex flex-col items-center justify-center gap-1.5 bg-emerald-500 hover:bg-emerald-400 active:scale-95 transition text-zinc-950 font-bold py-2.5 px-2 rounded-2xl text-[11px] shadow-md">
-              <i data-lucide="plus-circle" class="w-4 h-4"></i>
-              <span>Log Service</span>
-            </button>
-            <button onclick="openFuelModal()" class="flex flex-col items-center justify-center gap-1.5 bg-white/10 hover:bg-white/15 active:scale-95 transition text-white font-semibold py-2.5 px-2 rounded-2xl text-[11px] border border-white/10">
-              <i data-lucide="fuel" class="w-4 h-4 text-emerald-300"></i>
-              <span>Log Fuel</span>
-            </button>
-            <button onclick="openModModal()" class="flex flex-col items-center justify-center gap-1.5 bg-white/10 hover:bg-white/15 active:scale-95 transition text-white font-semibold py-2.5 px-2 rounded-2xl text-[11px] border border-white/10">
-              <i data-lucide="sparkles" class="w-4 h-4 text-emerald-300"></i>
-              <span>Add Mod</span>
-            </button>
-            <button onclick="openVehicleEditModal()" class="flex flex-col items-center justify-center gap-1.5 bg-white/10 hover:bg-white/15 active:scale-95 transition text-white font-semibold py-2.5 px-2 rounded-2xl text-[11px] border border-white/10">
-              <i data-lucide="sliders-horizontal" class="w-4 h-4 text-emerald-300"></i>
-              <span>Edit Info</span>
-            </button>
-          </div>
-        </section>
-
-        <!-- Smart Maintenance & Registration Alerts -->
-        <section class="card-surface rounded-3xl p-4 space-y-3">
-          <div class="flex items-center justify-between">
-            <div class="flex items-center gap-2">
-              <i data-lucide="bell-ring" class="w-4 h-4 text-amber-400"></i>
-              <h3 class="text-sm font-bold text-white">Upcoming Maintenance & Alerts</h3>
-            </div>
-            <button onclick="switchTab('intervals')" class="text-xs font-semibold text-emerald-400 hover:text-emerald-300">All Intervals →</button>
-          </div>
-
-          <div class="space-y-2.5">
-            ${alerts.map(({ item, status }) => `
-              <div class="card-elevated rounded-2xl p-3 flex items-center justify-between gap-3">
-                <div class="min-w-0">
-                  <div class="flex items-center gap-2 flex-wrap">
-                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-full border ${status.badgeClass}">${status.label}</span>
-                    <span class="text-xs font-mono text-zinc-400">Due @ ${fmtNum(item.nextDueOdo)} mi</span>
-                  </div>
-                  <p class="text-xs sm:text-sm font-semibold text-white mt-1 truncate">${item.name}</p>
-                  <p class="text-[11px] text-zinc-400 mt-0.5">
-                    ${status.milesLeft > 0 ? `${fmtNum(status.milesLeft)} miles remaining` : `${fmtNum(Math.abs(status.milesLeft))} miles overdue`}
-                    · Target: ${fmtDate(item.nextDueDate)}
-                  </p>
-                </div>
-                <button onclick="markIntervalDone('${item.id}')" class="shrink-0 bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/30 text-emerald-300 text-xs font-semibold px-3 py-2 rounded-xl transition">
-                  Mark Done
-                </button>
-              </div>
-            `).join('')}
-
-            <!-- Registration & Temp Permit Tracker -->
-            <div class="card-elevated rounded-2xl p-3 flex items-center justify-between gap-3">
-              <div>
-                <div class="flex items-center gap-2">
-                  <span class="text-[10px] font-bold px-2 py-0.5 rounded-full border bg-emerald-500/15 text-emerald-300 border-emerald-500/30">DMV / PLATES</span>
-                  <span class="text-xs font-mono text-zinc-400">Plate: ${v.plate}</span>
-                </div>
-                <p class="text-xs sm:text-sm font-semibold text-white mt-1">Nevada DMV Registration & Raiders Plate</p>
-                <p class="text-[11px] text-zinc-400 mt-0.5">
-                  Temp permit valid thru <span class="text-zinc-200 font-medium">${fmtDate(v.tempPermitExp)}</span> (${permitDays}d) · Annual renewal est. <span class="text-zinc-200 font-medium">${fmtDate(v.dmvRenewalDate)}</span> (${dmvDays}d)
-                </p>
-              </div>
-              <button onclick="openVehicleEditModal()" class="shrink-0 text-xs text-zinc-300 hover:text-white bg-white/5 border border-white/10 px-2.5 py-1.5 rounded-xl">Edit</button>
-            </div>
-          </div>
-        </section>
-
-        <!-- 4-Corner Tire & Tread Tracker -->
-        <section class="card-surface rounded-3xl p-4 space-y-3">
-          <div class="flex items-center justify-between">
-            <div>
-              <div class="flex items-center gap-2">
-                <i data-lucide="disc" class="w-4 h-4 text-emerald-400"></i>
-                <h3 class="text-sm font-bold text-white">255/50R20 Tire & Tread Monitor</h3>
-              </div>
-              <p class="text-[11px] text-zinc-400 mt-0.5">Cold Spec: ${state.tires.coldPsi} PSI · Lug Torque: ${state.tires.lugTorque}</p>
-            </div>
-            <button onclick="openTireModal()" class="text-xs font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-400/30 px-3 py-1.5 rounded-xl hover:bg-emerald-500/25 transition">
-              Update Tread
-            </button>
-          </div>
-
-          <div class="grid grid-cols-2 gap-2.5">
-            ${corners.map(c => {
-              const data = state.tires.corners[c];
-              const tread = Number(data.tread);
-              const treadColor = tread <= 3 ? 'text-rose-400 border-rose-500/30 bg-rose-500/10' : tread <= 5 ? 'text-amber-300 border-amber-500/30 bg-amber-500/10' : 'text-emerald-300 border-emerald-500/25 bg-emerald-500/10';
-              const treadStatus = tread <= 3 ? 'Replace Soon' : tread <= 5 ? 'Monitor' : 'Healthy';
-              return `
-                <div onclick="openTireModal()" class="card-elevated rounded-2xl p-3 cursor-pointer hover:border-emerald-400/30 transition">
-                  <div class="flex items-center justify-between">
-                    <span class="text-xs font-bold text-zinc-200">${cornerLabels[c]} (${c})</span>
-                    <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full border ${treadColor}">${treadStatus}</span>
-                  </div>
-                  <div class="mt-2 flex items-baseline justify-between">
-                    <div>
-                      <span class="font-mono text-lg font-extrabold text-white">${tread}/32"</span>
-                      <span class="text-[11px] text-zinc-400 ml-1">tread</span>
-                    </div>
-                    <span class="font-mono text-xs text-zinc-300">${data.psi} PSI</span>
-                  </div>
-                </div>
-              `;
-            }).join('')}
-          </div>
-          <div class="flex items-center justify-between text-[11px] text-zinc-400 pt-1 border-t border-white/5">
-            <span>Last Rotation: <strong class="text-zinc-200 font-mono">${fmtNum(state.tires.lastRotationOdo)} mi</strong></span>
-            <span>Since Rotation: <strong class="text-emerald-300 font-mono">${fmtNum(Math.max(0, v.odometer - state.tires.lastRotationOdo))} mi</strong></span>
-          </div>
-        </section>
-
-        <!-- Ownership & Spend KPIs -->
-        <section class="grid grid-cols-3 gap-2.5">
-          <div class="card-surface rounded-2xl p-3.5">
-            <div class="text-[10px] uppercase tracking-wider text-zinc-400 font-semibold">Service Spend</div>
-            <div class="font-mono text-base sm:text-lg font-extrabold text-white mt-1">${fmtCurrency(serviceTotal)}</div>
-            <div class="text-[11px] text-zinc-400 mt-0.5">${state.serviceLogs.length} records</div>
-          </div>
-
-          <div class="card-surface rounded-2xl p-3.5">
-            <div class="text-[10px] uppercase tracking-wider text-zinc-400 font-semibold">Mods & Gear</div>
-            <div class="font-mono text-base sm:text-lg font-extrabold text-white mt-1">${fmtCurrency(modsTotal)}</div>
-            <div class="text-[11px] text-zinc-400 mt-0.5">${state.mods.length} tracked</div>
-          </div>
-
-          <div onclick="switchTab('service'); state.serviceSubView='fuel'; render();" class="card-surface rounded-2xl p-3.5 cursor-pointer hover:border-emerald-400/30 transition">
-            <div class="text-[10px] uppercase tracking-wider text-zinc-400 font-semibold">Real MPG</div>
-            <div class="font-mono text-base sm:text-lg font-extrabold text-emerald-300 mt-1">${fuelStats.avgMpg ? fuelStats.avgMpg.toFixed(1) : '22.0*'}</div>
-            <div class="text-[11px] text-zinc-400 mt-0.5">${fuelStats.avgMpg ? `${state.fuelLogs.length} fill-ups` : 'EPA Est (Tap)'}</div>
-          </div>
-        </section>
-      `;
+    function openModal(id) {
+      document.getElementById(id).classList.add('open');
     }
 
-    // -------------------------------------------------------------------------
-    // TAB 2: SERVICE LOG & FUEL
-    // -------------------------------------------------------------------------
-    function renderServiceTab() {
-      const sub = state.serviceSubView;
-      const filters = ['All', 'DIY', 'Shop', 'Inspection', 'Oil & Filter', 'Transmission/4WD Fluids', 'Tires/Alignment'];
-
-      const filteredLogs = state.serviceLogs
-        .filter(log => {
-          if (state.serviceFilter === 'All') return true;
-          if (state.serviceFilter === 'DIY') return log.performedByType === 'DIY';
-          if (state.serviceFilter === 'Shop') return log.performedByType === 'Shop';
-          return log.category === state.serviceFilter;
-        })
-        .sort((a, b) => b.odometer - a.odometer || b.date.localeCompare(a.date));
-
-      const fuelStats = calcFuelStats();
-
-      return `
-        <div class="flex items-center justify-between gap-2">
-          <div>
-            <h2 class="text-lg font-extrabold text-white">Service History & Fuel</h2>
-            <p class="text-xs text-zinc-400">Complete digital maintenance & fill-up logbook</p>
-          </div>
-          <button onclick="${sub === 'logs' ? 'openServiceModal()' : 'openFuelModal()'}" class="bg-emerald-500 hover:bg-emerald-400 active:scale-95 transition text-zinc-950 font-bold text-xs px-3.5 py-2.5 rounded-xl flex items-center gap-1.5 shadow-md">
-            <i data-lucide="plus" class="w-4 h-4"></i>
-            <span>${sub === 'logs' ? 'Add Service' : 'Log Fill-Up'}</span>
-          </button>
-        </div>
-
-        <!-- Sub-view Toggle -->
-        <div class="grid grid-cols-2 bg-[#111714] p-1 rounded-2xl border border-white/10">
-          <button onclick="state.serviceSubView='logs'; render();" class="py-2 rounded-xl text-xs font-bold transition ${sub === 'logs' ? 'bg-obsidian-800 text-emerald-300 border border-emerald-400/25' : 'text-zinc-400 hover:text-white'}">
-            Maintenance Log (${state.serviceLogs.length})
-          </button>
-          <button onclick="state.serviceSubView='fuel'; render();" class="py-2 rounded-xl text-xs font-bold transition ${sub === 'fuel' ? 'bg-obsidian-800 text-emerald-300 border border-emerald-400/25' : 'text-zinc-400 hover:text-white'}">
-            Fuel & MPG (${state.fuelLogs.length})
-          </button>
-        </div>
-
-        ${sub === 'logs' ? `
-          <!-- Category Filter Pills -->
-          <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
-            ${filters.map(f => `
-              <button onclick="state.serviceFilter='${f}'; render();" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold border transition ${state.serviceFilter === f ? 'bg-emerald-500/20 text-emerald-300 border-emerald-400/40' : 'bg-[#111714] text-zinc-400 border-white/10 hover:text-zinc-200'}">
-                ${f}
-              </button>
-            `).join('')}
-          </div>
-
-          <!-- Service Timeline -->
-          <div class="space-y-3">
-            ${filteredLogs.length === 0 ? `
-              <div class="card-surface rounded-3xl p-8 text-center">
-                <p class="text-sm text-zinc-400">No entries match this filter yet.</p>
-              </div>
-            ` : filteredLogs.map(log => `
-              <div class="card-surface rounded-3xl p-4 space-y-2.5">
-                <div class="flex items-start justify-between gap-3">
-                  <div>
-                    <div class="flex items-center gap-2 flex-wrap">
-                      <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-md ${log.performedByType === 'DIY' ? 'bg-sky-500/15 text-sky-300 border border-sky-500/30' : 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30'}">${log.performedByType}</span>
-                      <span class="text-[11px] font-medium text-zinc-400">${log.category}</span>
-                    </div>
-                    <h3 class="text-sm sm:text-base font-bold text-white mt-1">${log.title}</h3>
-                    <p class="text-xs text-zinc-400 mt-0.5">${fmtDate(log.date)} · <span class="font-mono text-zinc-200">${fmtNum(log.odometer)} mi</span> · ${log.shopName || 'Self / DIY'}</p>
-                  </div>
-                  <div class="text-right shrink-0">
-                    <div class="font-mono text-sm font-extrabold text-white">${fmtCurrency(log.cost)}</div>
-                    <button onclick="deleteServiceLog('${log.id}')" class="text-[11px] text-zinc-500 hover:text-rose-400 mt-1">Delete</button>
-                  </div>
-                </div>
-                ${log.parts ? `<div class="text-xs bg-black/30 border border-white/5 rounded-xl px-3 py-2 text-emerald-200/90"><strong class="text-zinc-400 font-semibold">Parts/Fluids:</strong> ${log.parts}</div>` : ''}
-                ${log.notes ? `<p class="text-xs text-zinc-300 leading-relaxed">${log.notes}</p>` : ''}
-                ${log.receiptImg ? `
-                  <div class="pt-1">
-                    <img src="${log.receiptImg}" alt="Receipt" class="max-h-40 rounded-xl border border-white/10 object-cover" />
-                  </div>
-                ` : ''}
-              </div>
-            `).join('')}
-          </div>
-        ` : `
-          <!-- Fuel & MPG Sub-view -->
-          <div class="grid grid-cols-3 gap-2.5">
-            <div class="card-surface rounded-2xl p-3">
-              <div class="text-[10px] uppercase text-zinc-400 font-semibold">Avg MPG</div>
-              <div class="font-mono text-lg font-extrabold text-emerald-300 mt-0.5">${fuelStats.avgMpg ? fuelStats.avgMpg.toFixed(1) : '—'}</div>
-              <div class="text-[10px] text-zinc-500">EPA: 20/25/22</div>
-            </div>
-            <div class="card-surface rounded-2xl p-3">
-              <div class="text-[10px] uppercase text-zinc-400 font-semibold">Last Tank</div>
-              <div class="font-mono text-lg font-extrabold text-white mt-0.5">${fuelStats.lastMpg ? fuelStats.lastMpg.toFixed(1) : '—'}</div>
-              <div class="text-[10px] text-zinc-500">18.5 gal tank</div>
-            </div>
-            <div class="card-surface rounded-2xl p-3">
-              <div class="text-[10px] uppercase text-zinc-400 font-semibold">Fuel Spend</div>
-              <div class="font-mono text-lg font-extrabold text-white mt-0.5">${fmtCurrency(fuelStats.totalFuelCost)}</div>
-              <div class="text-[10px] text-zinc-500">${fuelStats.totalGallons.toFixed(1)} gal</div>
-            </div>
-          </div>
-
-          <div class="space-y-2.5">
-            ${state.fuelLogs.length === 0 ? `
-              <div class="card-surface rounded-3xl p-6 text-center space-y-2">
-                <i data-lucide="fuel" class="w-8 h-8 text-emerald-400 mx-auto"></i>
-                <h3 class="text-sm font-bold text-white">No Fill-Ups Logged Yet</h3>
-                <p class="text-xs text-zinc-400 max-w-sm mx-auto">Log your 87-octane fill-ups to track real-world highway & mountain MPG against the 22 MPG EPA combined rating.</p>
-                <button onclick="openFuelModal()" class="mt-2 bg-emerald-500 text-zinc-950 font-bold text-xs px-4 py-2 rounded-xl">+ Log First Fill-Up</button>
-              </div>
-            ` : [...state.fuelLogs].sort((a, b) => b.odometer - a.odometer).map(f => `
-              <div class="card-surface rounded-2xl p-3.5 flex items-center justify-between">
-                <div>
-                  <div class="flex items-center gap-2">
-                    <span class="font-mono text-sm font-bold text-white">${fmtNum(f.odometer)} mi</span>
-                    ${f.mpg ? `<span class="text-xs font-mono font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 px-2 py-0.5 rounded-full">${Number(f.mpg).toFixed(1)} MPG</span>` : ''}
-                  </div>
-                  <p class="text-xs text-zinc-400 mt-0.5">${fmtDate(f.date)} · ${Number(f.gallons).toFixed(2)} gal @ ${fmtCurrency(f.pricePerGal)}/gal</p>
-                </div>
-                <div class="text-right">
-                  <div class="font-mono text-sm font-bold text-white">${fmtCurrency(f.totalCost)}</div>
-                  <button onclick="deleteFuelLog('${f.id}')" class="text-[11px] text-zinc-500 hover:text-rose-400">Delete</button>
-                </div>
-              </div>
-            `).join('')}
-          </div>
-        `}
-      `;
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
     }
 
-    // -------------------------------------------------------------------------
-    // TAB 3: MAINTENANCE INTERVALS (80K–105K+ ROADMAP)
-    // -------------------------------------------------------------------------
-    function renderIntervalsTab() {
-      const odo = Number(state.vehicle.odometer);
-      const sorted = [...state.intervals].sort((a, b) => getIntervalStatus(a).milesLeft - getIntervalStatus(b).milesLeft);
-
-      return `
-        <div class="flex items-center justify-between gap-2">
-          <div>
-            <h2 class="text-lg font-extrabold text-white">Maintenance Roadmap</h2>
-            <p class="text-xs text-zinc-400">80k–105k+ schedule calculated @ <span class="font-mono text-emerald-300">${fmtNum(odo)} mi</span></p>
-          </div>
-          <button onclick="openIntervalModal()" class="bg-emerald-500 hover:bg-emerald-400 active:scale-95 transition text-zinc-950 font-bold text-xs px-3.5 py-2.5 rounded-xl flex items-center gap-1.5 shadow-md">
-            <i data-lucide="plus" class="w-4 h-4"></i>
-            <span>Custom</span>
-          </button>
-        </div>
-
-        <div class="space-y-3">
-          ${sorted.map(item => {
-            const st = getIntervalStatus(item);
-            const span = Math.max(1, item.nextDueOdo - item.lastDoneOdo);
-            const elapsed = Math.max(0, odo - item.lastDoneOdo);
-            const pct = Math.min(100, Math.round((elapsed / span) * 100));
-
-            return `
-              <div class="card-surface rounded-3xl p-4 space-y-3">
-                <div class="flex items-start justify-between gap-3">
-                  <div>
-                    <div class="flex items-center gap-2 flex-wrap">
-                      <span class="text-[10px] font-bold px-2 py-0.5 rounded-full border ${st.badgeClass}">${st.label}</span>
-                      <span class="text-[11px] text-zinc-400">Every ${fmtNum(item.intervalMiles)} mi / ${item.intervalMonths} mo</span>
-                    </div>
-                    <h3 class="text-sm sm:text-base font-bold text-white mt-1">${item.name}</h3>
-                  </div>
-                  <button onclick="markIntervalDone('${item.id}')" class="shrink-0 bg-emerald-500/15 hover:bg-emerald-500/25 active:scale-95 border border-emerald-400/30 text-emerald-300 text-xs font-bold px-3 py-2 rounded-xl transition">
-                    Done @ Now
-                  </button>
-                </div>
-
-                <!-- Progress Bar -->
-                <div>
-                  <div class="flex justify-between text-[11px] font-mono mb-1">
-                    <span class="text-zinc-400">Last: ${fmtNum(item.lastDoneOdo)} mi</span>
-                    <span class="font-bold ${st.milesLeft <= 0 ? 'text-rose-400' : st.milesLeft <= 3000 ? 'text-amber-300' : 'text-emerald-300'}">
-                      ${st.milesLeft > 0 ? `${fmtNum(st.milesLeft)} mi left` : `${fmtNum(Math.abs(st.milesLeft))} mi over`} (Due ${fmtNum(item.nextDueOdo)})
-                    </span>
-                  </div>
-                  <div class="w-full h-2 bg-black/50 rounded-full overflow-hidden border border-white/5">
-                    <div class="h-full ${st.barClass} transition-all duration-300" style="width:${pct}%"></div>
-                  </div>
-                </div>
-
-                <div class="text-xs bg-black/30 border border-white/5 rounded-xl px-3 py-2 text-zinc-300">
-                  <strong class="text-emerald-300/90">Spec / Parts:</strong> ${item.specs}
-                </div>
-              </div>
-            `;
-          }).join('')}
-        </div>
-      `;
+    function openOdoModal() {
+      document.getElementById('odoInput').value = state.vehicle.odometer;
+      openModal('odoModal');
     }
 
-    // -------------------------------------------------------------------------
-    // TAB 4: MODS, UPGRADES & PARTS INVENTORY
-    // -------------------------------------------------------------------------
-    function renderModsTab() {
-      const statusColors = {
-        'Installed': 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40',
-        'Ordered': 'bg-sky-500/20 text-sky-300 border-sky-500/40',
-        'Planned': 'bg-amber-500/15 text-amber-300 border-amber-500/30',
-        'On Hold': 'bg-zinc-500/20 text-zinc-300 border-zinc-500/40'
-      };
-
-      const totalModsCost = state.mods.reduce((sum, m) => sum + Number(m.cost || 0), 0);
-
-      return `
-        <div class="flex items-center justify-between gap-2">
-          <div>
-            <h2 class="text-lg font-extrabold text-white">Mods & Build List</h2>
-            <p class="text-xs text-zinc-400">Upgrades, lighting, accessories & spare parts</p>
-          </div>
-          <button onclick="openModModal()" class="bg-emerald-500 hover:bg-emerald-400 active:scale-95 transition text-zinc-950 font-bold text-xs px-3.5 py-2.5 rounded-xl flex items-center gap-1.5 shadow-md">
-            <i data-lucide="plus" class="w-4 h-4"></i>
-            <span>Add Mod</span>
-          </button>
-        </div>
-
-        <!-- Build Summary Banner -->
-        <div class="card-surface rounded-2xl p-3.5 flex items-center justify-between">
-          <div class="flex items-center gap-3">
-            <div class="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-400/25 flex items-center justify-center">
-              <i data-lucide="sparkles" class="w-4 h-4 text-emerald-400"></i>
-            </div>
-            <div>
-              <div class="text-xs font-bold text-white">${state.mods.filter(m => m.status === 'Installed').length} Installed · ${state.mods.filter(m => m.status !== 'Installed').length} In Pipeline</div>
-              <div class="text-[11px] text-zinc-400">Tap any status badge to cycle progress</div>
-            </div>
-          </div>
-          <div class="text-right">
-            <div class="text-[10px] uppercase text-zinc-400">Logged Spend</div>
-            <div class="font-mono text-sm font-extrabold text-emerald-300">${fmtCurrency(totalModsCost)}</div>
-          </div>
-        </div>
-
-        <!-- Mods List -->
-        <div class="space-y-2.5">
-          ${state.mods.map(mod => `
-            <div class="card-surface rounded-3xl p-4 space-y-2">
-              <div class="flex items-start justify-between gap-2">
-                <div>
-                  <span class="text-[10px] font-semibold uppercase tracking-wider text-zinc-400">${mod.category}</span>
-                  <h3 class="text-sm font-bold text-white mt-0.5">${mod.name}</h3>
-                </div>
-                <button onclick="cycleModStatus('${mod.id}')" class="shrink-0 text-[11px] font-bold px-2.5 py-1 rounded-full border transition active:scale-95 ${statusColors[mod.status] || statusColors['Planned']}">
-                  ${mod.status} ↻
-                </button>
-              </div>
-              ${mod.notes ? `<p class="text-xs text-zinc-300 leading-relaxed">${mod.notes}</p>` : ''}
-              <div class="flex items-center justify-between pt-1 text-[11px] text-zinc-400 border-t border-white/5">
-                <span class="font-mono">${Number(mod.cost) > 0 ? fmtCurrency(mod.cost) : 'Cost TBD'}</span>
-                <div class="flex items-center gap-3">
-                  <button onclick="openModModal('${mod.id}')" class="text-emerald-400 hover:underline font-semibold">Edit</button>
-                  <button onclick="deleteMod('${mod.id}')" class="text-zinc-500 hover:text-rose-400">Remove</button>
-                </div>
-              </div>
-            </div>
-          `).join('')}
-        </div>
-
-        <!-- Spare Parts & Consumables Garage Shelf -->
-        <section class="card-surface rounded-3xl p-4 space-y-3 mt-4">
-          <div class="flex items-center justify-between">
-            <div>
-              <h3 class="text-sm font-bold text-white">Garage Shelf: Spare Parts & Consumables</h3>
-              <p class="text-[11px] text-zinc-400">Track filters, crush washers, oil & batteries on hand</p>
-            </div>
-          </div>
-
-          <div class="space-y-2">
-            ${state.inventory.map(item => `
-              <div class="card-elevated rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-2">
-                <div class="min-w-0">
-                  <div class="text-xs font-bold text-white truncate">${item.name}</div>
-                  <div class="text-[11px] text-zinc-400 truncate">${item.spec}</div>
-                </div>
-                <div class="flex items-center gap-2 shrink-0">
-                  <button onclick="updateInventoryQty('${item.id}', -1)" class="w-7 h-7 rounded-lg bg-black/40 border border-white/10 text-zinc-300 hover:text-white font-bold flex items-center justify-center">-</button>
-                  <span class="font-mono text-xs font-bold w-6 text-center ${item.qty > 0 ? 'text-emerald-300' : 'text-zinc-500'}">${item.qty}</span>
-                  <button onclick="updateInventoryQty('${item.id}', 1)" class="w-7 h-7 rounded-lg bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 hover:bg-emerald-500/30 font-bold flex items-center justify-center">+</button>
-                </div>
-              </div>
-            `).join('')}
-          </div>
-        </section>
-      `;
-    }
-
-    // -------------------------------------------------------------------------
-    // TAB 5: COMPLETE SPECS, FLUIDS, TORQUE & GLOVEBOX
-    // -------------------------------------------------------------------------
-    function renderSpecsTab() {
-      const q = (state.specsSearch || '').toLowerCase().trim();
-
-      const specSections = [
-        {
-          title: 'OEM Part Numbers & Wear Items (Tap to Copy)',
-          icon: 'cpu',
-          rows: [
-            { label: 'Engine Oil Filter', value: '15208-65F0E', copy: '15208-65F0E' },
-            { label: 'Oil Drain Crush Washer', value: '11026-JA00A', copy: '11026-JA00A' },
-            { label: 'Engine Air Filter', value: '16546-6TA0A', copy: '16546-6TA0A' },
-            { label: 'In-Cabin Microfilter', value: '27277-6TA0A', copy: '27277-6TA0A' },
-            { label: '12V Battery Group Size', value: 'Group 94R (DIN H7) AGM, 70Ah+ (150A Alt)', copy: 'Group 94R H7 AGM' },
-            { label: 'Key Fob Battery (5-Button)', value: 'CR2032 3V Lithium Coin Cell', copy: 'CR2032' },
-            { label: 'Wiper Blade Sizes', value: '26" Driver / 18" Passenger / 12" Rear', copy: '26" / 18" / 12"' },
-            { label: 'Paint Code', value: 'DAN — Obsidian Green Pearl (#1E3328)', copy: 'DAN' }
-          ]
-        },
-        {
-          title: 'Fluids & Capacities',
-          icon: 'droplets',
-          rows: [
-            { label: 'Engine Oil Spec & Capacity', value: '0W-20 Full Synthetic (API SP) · 5.1 qts w/ filter (5.4 qts dry)', copy: '0W-20 Full Synthetic' },
-            { label: '9-Speed Transmission Fluid', value: 'Nissan Matic P ATF (ZF 9HP)', copy: 'Nissan Matic P ATF' },
-            { label: 'Transfer Case Fluid (4WD)', value: 'Nissan ATF D3M / Nissan Matic D', copy: 'Nissan ATF D3M' },
-            { label: 'Rear Differential Fluid (4WD)', value: 'Nissan Differential Oil Hypoid Super GL-5 80W-90', copy: 'GL-5 80W-90' },
-            { label: 'Engine Coolant', value: 'Nissan Long Life Antifreeze/Coolant (Blue 50/50)', copy: 'Nissan Long Life Blue Coolant' },
-            { label: 'Brake Fluid', value: 'Nissan Super Heavy Duty DOT 3', copy: 'DOT 3 Brake Fluid' },
-            { label: 'Fuel Tank & Octane', value: '18.5 Gallons · 87 Octane Regular Unleaded', copy: '18.5 gal / 87 Octane' }
-          ]
-        },
-        {
-          title: 'Wheels, Tires & Torque Specs',
-          icon: 'disc',
-          rows: [
-            { label: 'Tire Size (Platinum)', value: '255/50R20 All-Season', copy: '255/50R20' },
-            { label: 'Wheel Size', value: '20" x 8J Dark-Painted Machined Alloy', copy: '20x8J' },
-            { label: 'Cold Tire Pressure', value: '33 PSI Front / 33 PSI Rear', copy: '33 PSI' },
-            { label: 'Wheel Lug Nut Torque', value: '83 ft-lbs (113 Nm)', copy: '83 ft-lbs' }
-          ]
-        },
-        {
-          title: 'Powertrain, Towing & Dimensions',
-          icon: 'gauge',
-          rows: [
-            { label: 'Engine', value: 'VQ35DD 3.5L DOHC 24V Direct-Injection V6 (Timing Chain)' },
-            { label: 'Output & Compression', value: '284 hp @ 6,400 rpm · 259 lb-ft @ 4,800 rpm · 11.0:1' },
-            { label: 'Transmission & Drivetrain', value: 'ZF 9-Speed Auto (4.334 Final Drive) · Intelligent 4WD (7 Modes)' },
-            { label: 'Max Towing Capacity', value: '6,000 lbs (Standard Factory Hitch, 7-Pin Harness & Trans Cooler)' },
-            { label: 'Dimensions (L × W × H)', value: '197.6" L × 77.9" W × 70.9" H · Wheelbase: 114.2" · Clearance: 7.1"' },
-            { label: 'EPA Fuel Economy (4WD)', value: '20 City / 25 Highway / 22 Combined MPG' }
-          ]
-        }
-      ];
-
-      const filteredSections = specSections.map(sec => ({
-        ...sec,
-        rows: sec.rows.filter(r => !q || r.label.toLowerCase().includes(q) || r.value.toLowerCase().includes(q))
-      })).filter(sec => sec.rows.length > 0);
-
-      return `
-        <div>
-          <h2 class="text-lg font-extrabold text-white">Specs, Fluids & Glovebox</h2>
-          <p class="text-xs text-zinc-400">2022 Nissan Pathfinder Platinum V6 4WD Technical Reference</p>
-        </div>
-
-        <!-- Instant Spec Search -->
-        <div class="relative">
-          <i data-lucide="search" class="w-4 h-4 text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
-          <input
-            type="text"
-            value="${state.specsSearch || ''}"
-            oninput="state.specsSearch=this.value; render();"
-            placeholder="Search part numbers, torque, fluids, wipers..."
-            class="w-full bg-[#111714] border border-emerald-500/20 focus:border-emerald-400 rounded-2xl pl-10 pr-4 py-2.5 text-xs sm:text-sm text-white placeholder-zinc-500 outline-none"
-          />
-        </div>
-
-        <!-- Spec Cards -->
-        <div class="space-y-3.5">
-          ${filteredSections.map(sec => `
-            <section class="card-surface rounded-3xl p-4 space-y-2.5">
-              <div class="flex items-center gap-2">
-                <i data-lucide="${sec.icon}" class="w-4 h-4 text-emerald-400"></i>
-                <h3 class="text-sm font-bold text-white">${sec.title}</h3>
-              </div>
-              <div class="divide-y divide-white/5">
-                ${sec.rows.map(r => `
-                  <div class="py-2.5 flex items-center justify-between gap-3">
-                    <span class="text-xs text-zinc-400">${r.label}</span>
-                    ${r.copy ? `
-                      <button onclick="copyText('${r.copy}', '${r.label}')" class="text-right font-mono text-xs font-semibold text-emerald-300 hover:text-emerald-200 flex items-center gap-1.5 shrink-0">
-                        <span>${r.value}</span>
-                        <i data-lucide="copy" class="w-3.5 h-3.5 opacity-75"></i>
-                      </button>
-                    ` : `
-                      <span class="text-right text-xs font-semibold text-zinc-100">${r.value}</span>
-                    `}
-                  </div>
-                `).join('')}
-              </div>
-            </section>
-          `).join('')}
-        </div>
-
-        <!-- Digital Glovebox & Saved Shops -->
-        <section class="card-surface rounded-3xl p-4 space-y-3">
-          <div class="flex items-center gap-2">
-            <i data-lucide="map-pin" class="w-4 h-4 text-emerald-400"></i>
-            <h3 class="text-sm font-bold text-white">Digital Glovebox & Saved Shops</h3>
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
-            <div class="card-elevated rounded-2xl p-3">
-              <div class="font-bold text-white">Rob Green Nissan (PPI & Dealer)</div>
-              <div class="text-zinc-400 mt-0.5">Twin Falls, ID · Completed PPI 12/03/2026</div>
-            </div>
-            <div class="card-elevated rounded-2xl p-3">
-              <div class="font-bold text-white">Nevada DMV — Elko Office</div>
-              <div class="text-zinc-400 mt-0.5">Plate: JER4L · Temp Permit thru 02/28/2027</div>
-            </div>
-            <div class="card-elevated rounded-2xl p-3">
-              <div class="font-bold text-white">Les Schwab / Big O Tires</div>
-              <div class="text-zinc-400 mt-0.5">Elko, NV · 255/50R20 Rotation & Alignment</div>
-            </div>
-            <div class="card-elevated rounded-2xl p-3">
-              <div class="font-bold text-white">Purchase Record (Carvana)</div>
-              <div class="text-zinc-400 mt-0.5">12/01/2026 · $26,417.54 Base ($27,672.54 Total)</div>
-            </div>
-          </div>
-        </section>
-
-        <!-- Data Ownership: Backup, Restore & CSV Export -->
-        <section class="card-surface rounded-3xl p-4 space-y-3">
-          <div>
-            <h3 class="text-sm font-bold text-white">Data Ownership & Backups</h3>
-            <p class="text-[11px] text-zinc-400">Zero subscriptions, zero cloud lock-in. Export your entire garage anytime.</p>
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-            <button onclick="exportJSON()" class="bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/30 text-emerald-300 font-bold text-xs py-2.5 px-3 rounded-xl flex items-center justify-center gap-1.5">
-              <i data-lucide="download" class="w-4 h-4"></i>
-              <span>Backup JSON</span>
-            </button>
-            <label class="bg-white/5 hover:bg-white/10 border border-white/10 text-zinc-200 font-bold text-xs py-2.5 px-3 rounded-xl flex items-center justify-center gap-1.5 cursor-pointer">
-              <i data-lucide="upload" class="w-4 h-4 text-emerald-400"></i>
-              <span>Restore JSON</span>
-              <input type="file" accept=".json" onchange="importJSON(event)" class="hidden" />
-            </label>
-            <button onclick="exportCSV()" class="bg-white/5 hover:bg-white/10 border border-white/10 text-zinc-200 font-bold text-xs py-2.5 px-3 rounded-xl flex items-center justify-center gap-1.5">
-              <i data-lucide="file-spreadsheet" class="w-4 h-4 text-emerald-400"></i>
-              <span>Export CSV</span>
-            </button>
-          </div>
-        </section>
-      `;
-    }
-
-    // =========================================================================
-    // 6. INTERACTIVE MODALS & ACTIONS
-    // =========================================================================
-    function openModal(html) {
-      const backdrop = document.getElementById('modal-backdrop');
-      const box = document.getElementById('modal-box');
-      box.innerHTML = html;
-      backdrop.classList.remove('hidden');
-      backdrop.classList.add('flex');
-      lucide.createIcons();
-    }
-
-    function closeModal() {
-      const backdrop = document.getElementById('modal-backdrop');
-      backdrop.classList.add('hidden');
-      backdrop.classList.remove('flex');
-    }
-
-    function closeModalOnBackdrop(e) {
-      if (e.target.id === 'modal-backdrop') closeModal();
-    }
-
-    // --- Odometer Modal ---
-    function openOdometerModal() {
-      openModal(`
-        <div class="flex items-center justify-between">
-          <h3 class="text-base font-extrabold text-white">Update Odometer</h3>
-          <button onclick="closeModal()" class="text-zinc-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
-        </div>
-        <form onsubmit="submitOdometer(event)" class="space-y-4">
-          <div>
-            <label class="block text-xs font-semibold text-zinc-400 mb-1">Current Mileage (Previous: ${fmtNum(state.vehicle.odometer)} mi)</label>
-            <input id="inp-odo" type="number" required min="0" value="${state.vehicle.odometer}" class="w-full bg-black/50 border border-emerald-400/30 rounded-2xl px-4 py-3 font-mono text-lg font-bold text-white outline-none focus:border-emerald-400" />
-          </div>
-          <button type="submit" class="w-full bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-extrabold py-3 rounded-2xl text-sm">Save Mileage</button>
-        </form>
-      `);
-      setTimeout(() => document.getElementById('inp-odo')?.focus(), 50);
-    }
-
-    function submitOdometer(e) {
-      e.preventDefault();
-      const val = Number(document.getElementById('inp-odo').value);
-      if (val >= 0) {
+    function saveOdo() {
+      const val = parseInt(document.getElementById('odoInput').value, 10);
+      if (!Number.isNaN(val) && val >= 0) {
         state.vehicle.odometer = val;
         saveState();
-        closeModal();
-        render();
-        showToast(`Odometer updated to ${fmtNum(val)} mi`);
+        closeModal('odoModal');
       }
-    }
-
-    // --- Vehicle Profile Edit Modal ---
-    function openVehicleEditModal() {
-      const v = state.vehicle;
-      openModal(`
-        <div class="flex items-center justify-between">
-          <h3 class="text-base font-extrabold text-white">Edit Vehicle & DMV Details</h3>
-          <button onclick="closeModal()" class="text-zinc-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
-        </div>
-        <form onsubmit="submitVehicleEdit(event)" class="space-y-3 text-xs">
-          <div class="grid grid-cols-2 gap-2.5">
-            <div>
-              <label class="block text-zinc-400 mb-1">License Plate</label>
-              <input id="edit-plate" type="text" value="${v.plate}" class="w-full bg-black/50 border border-white/15 rounded-xl px-3 py-2.5 font-mono font-bold text-white" />
-            </div>
-            <div>
-              <label class="block text-zinc-400 mb-1">Odometer</label>
-              <input id="edit-odo" type="number" value="${v.odometer}" class="w-full bg-black/50 border border-white/15 rounded-xl px-3 py-2.5 font-mono font-bold text-white" />
-            </div>
-          </div>
-          <div>
-            <label class="block text-zinc-400 mb-1">VIN</label>
-            <input id="edit-vin" type="text" value="${v.vin}" class="w-full bg-black/50 border border-white/15 rounded-xl px-3 py-2.5 font-mono text-white" />
-          </div>
-          <div class="grid grid-cols-2 gap-2.5">
-            <div>
-              <label class="block text-zinc-400 mb-1">DMV Annual Renewal Date</label>
-              <input id="edit-dmv" type="date" value="${v.dmvRenewalDate}" class="w-full bg-black/50 border border-white/15 rounded-xl px-3 py-2.5 text-white" />
-            </div>
-            <div>
-              <label class="block text-zinc-400 mb-1">Temp Permit Expiration</label>
-              <input id="edit-permit" type="date" value="${v.tempPermitExp}" class="w-full bg-black/50 border border-white/15 rounded-xl px-3 py-2.5 text-white" />
-            </div>
-          </div>
-          <button type="submit" class="w-full bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-extrabold py-3 rounded-2xl text-sm mt-2">Save Details</button>
-        </form>
-      `);
-    }
-
-    function submitVehicleEdit(e) {
-      e.preventDefault();
-      state.vehicle.plate = document.getElementById('edit-plate').value.trim() || state.vehicle.plate;
-      state.vehicle.odometer = Number(document.getElementById('edit-odo').value) || state.vehicle.odometer;
-      state.vehicle.vin = document.getElementById('edit-vin').value.trim() || state.vehicle.vin;
-      state.vehicle.dmvRenewalDate = document.getElementById('edit-dmv').value;
-      state.vehicle.tempPermitExp = document.getElementById('edit-permit').value;
-      saveState();
-      closeModal();
-      render();
-      showToast('Vehicle profile updated');
-    }
-
-    // --- Log Service Modal ---
-    let pendingReceiptBase64 = '';
-    function handleReceiptUpload(e) {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = function(ev) {
-        const img = new Image();
-        img.onload = function() {
-          const canvas = document.createElement('canvas');
-          const maxW = 900;
-          const scale = Math.min(1, maxW / img.width);
-          canvas.width = img.width * scale;
-          canvas.height = img.height * scale;
-          const ctx = canvas.getContext('2d');
-          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-          pendingReceiptBase64 = canvas.toDataURL('image/jpeg', 0.72);
-          document.getElementById('receipt-preview-label').textContent = 'Receipt attached ✓';
-        };
-        img.src = ev.target.result;
-      };
-      reader.readAsDataURL(file);
     }
 
     function openServiceModal() {
-      pendingReceiptBase64 = '';
-      const today = new Date().toISOString().split('T')[0];
-      openModal(`
-        <div class="flex items-center justify-between">
-          <h3 class="text-base font-extrabold text-white">Log Maintenance or Repair</h3>
-          <button onclick="closeModal()" class="text-zinc-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
-        </div>
-        <form onsubmit="submitService(event)" class="space-y-3 text-xs">
-          <div>
-            <label class="block text-zinc-400 mb-1">Service Title *</label>
-            <input id="srv-title" type="text" required placeholder="e.g., 0W-20 Oil & Filter Change" class="w-full bg-black/50 border border-white/15 rounded-xl px-3 py-2.5 text-white outline-none focus:border-emerald-400" />
-          </div>
-          <div class="grid grid-cols-2 gap-2.5">
-            <div>
-              <label class="block text-zinc-400 mb-1">Date</label>
-              <input id="srv-date" type="date" required value="${today}" class="w-full bg-black/50 border border-white/15 rounded-xl px-3 py-2.5 text-white" />
-            </div>
-            <div>
-              <label class="block text-zinc-400 mb-1">Odometer (mi)</label>
-              <input id="srv-odo" type="number" required value="${state.vehicle.odometer}" class="w-full bg-black/50 border border-white/15 rounded-xl px-3 py-2.5 font-mono text-white" />
-            </div>
-          </div>
-          <div class="grid grid-cols-2 gap-2.5">
-            <div>
-              <label class="block text-zinc-400 mb-1">Category</label>
-              <select id="srv-cat" class="w-full bg-black/50 border border-white/15 rounded-xl px-3 py-2.5 text-white">
-                <option>Oil & Filter</option>
-                <option>Tires/Alignment</option>
-                <option>Transmission/4WD Fluids</option>
-                <option>Filters</option>
-                <option>Brakes</option>
-                <option>Battery/Electrical</option>
-                <option>Inspection</option>
-                <option>Other</option>
-              </select>
-            </div>
-            <div>
-              <label class="block text-zinc-400 mb-1">Total Cost ($)</label>
-              <input id="srv-cost" type="number" step="0.01" placeholder="0.00" class="w-full bg-black/50 border border-white/15 rounded-xl px-3 py-2.5 font-mono text-white" />
-            </div>
-          </div>
-          <div class="grid grid-cols-2 gap-2.5">
-            <div>
-              <label class="block text-zinc-400 mb-1">Performed By</label>
-              <select id="srv-by-type" class="w-full bg-black/50 border border-white/15 rounded-xl px-3 py-2.5 text-white">
-                <option value="DIY">DIY (Self)</option>
-                <option value="Shop">Shop / Dealership</option>
-              </select>
-            </div>
-            <div>
-              <label class="block text-zinc-400 mb-1">Shop Name (if applicable)</label>
-              <input id="srv-shop" type="text" placeholder="e.g., Rob Green Nissan" class="w-full bg-black/50 border border-white/15 rounded-xl px-3 py-2.5 text-white" />
-            </div>
-          </div>
-          <div>
-            <label class="block text-zinc-400 mb-1">Parts & Fluids Used</label>
-            <input id="srv-parts" type="text" placeholder="e.g., 5.4 qts 0W-20 + OEM 15208-65F0E" class="w-full bg-black/50 border border-white/15 rounded-xl px-3 py-2.5 text-white" />
-          </div>
-          <div>
-            <label class="block text-zinc-400 mb-1">Notes</label>
-            <textarea id="srv-notes" rows="2" placeholder="Torque specs, observations, warranty notes..." class="w-full bg-black/50 border border-white/15 rounded-xl px-3 py-2 text-white"></textarea>
-          </div>
-          <div>
-            <label class="flex items-center justify-center gap-2 w-full bg-white/5 hover:bg-white/10 border border-dashed border-white/20 rounded-xl py-2.5 cursor-pointer text-zinc-300 font-semibold">
-              <i data-lucide="camera" class="w-4 h-4 text-emerald-400"></i>
-              <span id="receipt-preview-label">Attach Receipt Photo (Optional)</span>
-              <input type="file" accept="image/*" onchange="handleReceiptUpload(event)" class="hidden" />
-            </label>
-          </div>
-          <button type="submit" class="w-full bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-extrabold py-3 rounded-2xl text-sm">Save Service Record</button>
-        </form>
-      `);
+      document.getElementById('svcTitle').value = '';
+      document.getElementById('svcDate').value = new Date().toISOString().slice(0, 10);
+      document.getElementById('svcOdo').value = state.vehicle.odometer;
+      document.getElementById('svcCost').value = '';
+      document.getElementById('svcShop').value = '';
+      document.getElementById('svcParts').value = '';
+      document.getElementById('svcNotes').value = '';
+      openModal('serviceModal');
     }
 
-    function submitService(e) {
-      e.preventDefault();
-      const odo = Number(document.getElementById('srv-odo').value);
-      const entry = {
-        id: 'srv-' + Date.now(),
-        title: document.getElementById('srv-title').value.trim(),
-        date: document.getElementById('srv-date').value,
+    function saveService() {
+      const title = document.getElementById('svcTitle').value.trim();
+      if (!title) return;
+      const iso = document.getElementById('svcDate').value || new Date().toISOString().slice(0, 10);
+      const parsed = new Date(iso + 'T12:00:00');
+      const displayDate = Number.isNaN(parsed.getTime())
+        ? iso
+        : parsed.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+      const odo = parseInt(document.getElementById('svcOdo').value, 10) || state.vehicle.odometer;
+      const cost = parseFloat(document.getElementById('svcCost').value) || 0;
+
+      state.services.unshift({
+        id: 's_' + Date.now(),
+        title,
+        date: iso,
+        displayDate,
         odometer: odo,
-        category: document.getElementById('srv-cat').value,
-        cost: Number(document.getElementById('srv-cost').value || 0),
-        performedByType: document.getElementById('srv-by-type').value,
-        shopName: document.getElementById('srv-shop').value.trim(),
-        parts: document.getElementById('srv-parts').value.trim(),
-        notes: document.getElementById('srv-notes').value.trim(),
-        receiptImg: pendingReceiptBase64
-      };
-      state.serviceLogs.unshift(entry);
+        category: document.getElementById('svcCategory').value,
+        by: document.getElementById('svcBy').value,
+        shop: document.getElementById('svcShop').value.trim(),
+        cost,
+        parts: document.getElementById('svcParts').value.trim(),
+        notes: document.getElementById('svcNotes').value.trim()
+      });
+
       if (odo > state.vehicle.odometer) state.vehicle.odometer = odo;
       saveState();
-      closeModal();
-      render();
-      showToast('Service record logged');
+      closeModal('serviceModal');
     }
 
-    function deleteServiceLog(id) {
-      state.serviceLogs = state.serviceLogs.filter(s => s.id !== id);
+    function deleteService(id) {
+      state.services = state.services.filter(s => s.id !== id);
       saveState();
-      render();
-      showToast('Service entry removed');
     }
 
-    // --- Fuel Fill-Up Modal ---
-    function openFuelModal() {
-      const today = new Date().toISOString().split('T')[0];
-      openModal(`
-        <div class="flex items-center justify-between">
-          <h3 class="text-base font-extrabold text-white">Log Fuel Fill-Up (87 Octane)</h3>
-          <button onclick="closeModal()" class="text-zinc-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
-        </div>
-        <form onsubmit="submitFuel(event)" class="space-y-3 text-xs">
-          <div class="grid grid-cols-2 gap-2.5">
-            <div>
-              <label class="block text-zinc-400 mb-1">Date</label>
-              <input id="fuel-date" type="date" required value="${today}" class="w-full bg-black/50 border border-white/15 rounded-xl px-3 py-2.5 text-white" />
-            </div>
-            <div>
-              <label class="block text-zinc-400 mb-1">Odometer (mi)</label>
-              <input id="fuel-odo" type="number" required value="${state.vehicle.odometer}" class="w-full bg-black/50 border border-white/15 rounded-xl px-3 py-2.5 font-mono text-white" />
-            </div>
-          </div>
-          <div class="grid grid-cols-2 gap-2.5">
-            <div>
-              <label class="block text-zinc-400 mb-1">Gallons Added (18.5 max)</label>
-              <input id="fuel-gal" type="number" step="0.001" required placeholder="15.40" class="w-full bg-black/50 border border-white/15 rounded-xl px-3 py-2.5 font-mono text-white" />
-            </div>
-            <div>
-              <label class="block text-zinc-400 mb-1">Price / Gallon ($)</label>
-              <input id="fuel-ppg" type="number" step="0.001" required placeholder="3.499" class="w-full bg-black/50 border border-white/15 rounded-xl px-3 py-2.5 font-mono text-white" />
-            </div>
-          </div>
-          <div>
-            <label class="block text-zinc-400 mb-1">Trip Miles Since Last Tank (Optional — auto-calculates MPG)</label>
-            <input id="fuel-trip" type="number" step="0.1" placeholder="e.g., 365.0" class="w-full bg-black/50 border border-white/15 rounded-xl px-3 py-2.5 font-mono text-white" />
-          </div>
-          <button type="submit" class="w-full bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-extrabold py-3 rounded-2xl text-sm">Save Fill-Up</button>
-        </form>
-      `);
-    }
-
-    function submitFuel(e) {
-      e.preventDefault();
-      const odo = Number(document.getElementById('fuel-odo').value);
-      const gal = Number(document.getElementById('fuel-gal').value);
-      const ppg = Number(document.getElementById('fuel-ppg').value);
-      const trip = Number(document.getElementById('fuel-trip').value || 0);
-
-      let mpg = null;
-      if (trip > 0 && gal > 0) {
-        mpg = trip / gal;
-      } else if (state.fuelLogs.length > 0) {
-        const prevMax = Math.max(...state.fuelLogs.map(f => f.odometer));
-        if (odo > prevMax && gal > 0) mpg = (odo - prevMax) / gal;
+    function toggleInterval(id) {
+      const item = state.intervals.find(i => i.id === id);
+      if (item) {
+        item.done = !item.done;
+        saveState();
       }
+    }
 
-      state.fuelLogs.push({
-        id: 'fuel-' + Date.now(),
-        date: document.getElementById('fuel-date').value,
+    function openFuelModal() {
+      document.getElementById('fuelDate').value = new Date().toISOString().slice(0, 10);
+      document.getElementById('fuelOdo').value = state.vehicle.odometer;
+      document.getElementById('fuelGallons').value = '';
+      document.getElementById('fuelTotal').value = '';
+      openModal('fuelModal');
+    }
+
+    function saveFuel() {
+      const gal = parseFloat(document.getElementById('fuelGallons').value);
+      const total = parseFloat(document.getElementById('fuelTotal').value) || 0;
+      const odo = parseInt(document.getElementById('fuelOdo').value, 10) || state.vehicle.odometer;
+      if (!gal || gal <= 0) return;
+      state.fuel.unshift({
+        id: 'f_' + Date.now(),
+        date: document.getElementById('fuelDate').value,
         odometer: odo,
         gallons: gal,
-        pricePerGal: ppg,
-        totalCost: gal * ppg,
-        fullTank: true,
-        mpg
+        total
       });
       if (odo > state.vehicle.odometer) state.vehicle.odometer = odo;
       saveState();
-      closeModal();
-      render();
-      showToast(mpg ? `Fill-up logged (${mpg.toFixed(1)} MPG)` : 'Fill-up logged');
+      closeModal('fuelModal');
     }
 
-    function deleteFuelLog(id) {
-      state.fuelLogs = state.fuelLogs.filter(f => f.id !== id);
-      saveState();
-      render();
-      showToast('Fuel entry removed');
+    function openModModal() {
+      document.getElementById('modName').value = '';
+      document.getElementById('modNotes').value = '';
+      openModal('modModal');
     }
 
-    // --- Mark Interval Done ---
-    function markIntervalDone(id) {
-      const item = state.intervals.find(i => i.id === id);
-      if (!item) return;
-      const odo = Number(state.vehicle.odometer);
-      const today = new Date().toISOString().split('T')[0];
-
-      // Add to service logs automatically
-      state.serviceLogs.unshift({
-        id: 'srv-' + Date.now(),
-        date: today,
-        odometer: odo,
-        title: item.name,
-        category: item.category,
-        performedByType: 'DIY',
-        shopName: 'Logged from Interval Roadmap',
-        cost: 0,
-        parts: item.specs,
-        notes: 'Marked complete via Maintenance Roadmap.',
-        receiptImg: ''
-      });
-
-      // Advance interval
-      item.lastDoneOdo = odo;
-      item.lastDoneDate = today;
-      item.nextDueOdo = odo + Number(item.intervalMiles);
-
-      const d = new Date();
-      d.setMonth(d.getMonth() + Number(item.intervalMonths));
-      item.nextDueDate = d.toISOString().split('T')[0];
-
-      if (item.id === 'int-tire') {
-        state.tires.lastRotationOdo = odo;
-      }
-
-      saveState();
-      render();
-      showToast(`Logged "${item.name}" @ ${fmtNum(odo)} mi`);
-    }
-
-    // --- Custom Interval Modal ---
-    function openIntervalModal() {
-      openModal(`
-        <div class="flex items-center justify-between">
-          <h3 class="text-base font-extrabold text-white">Add Custom Reminder</h3>
-          <button onclick="closeModal()" class="text-zinc-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
-        </div>
-        <form onsubmit="submitInterval(event)" class="space-y-3 text-xs">
-          <div>
-            <label class="block text-zinc-400 mb-1">Service / Reminder Name *</label>
-            <input id="int-name" type="text" required placeholder="e.g., Alignment Check or Wiper Blades" class="w-full bg-black/50 border border-white/15 rounded-xl px-3 py-2.5 text-white" />
-          </div>
-          <div class="grid grid-cols-2 gap-2.5">
-            <div>
-              <label class="block text-zinc-400 mb-1">Repeat Every (Miles)</label>
-              <input id="int-miles" type="number" required value="10000" class="w-full bg-black/50 border border-white/15 rounded-xl px-3 py-2.5 font-mono text-white" />
-            </div>
-            <div>
-              <label class="block text-zinc-400 mb-1">Repeat Every (Months)</label>
-              <input id="int-months" type="number" required value="12" class="w-full bg-black/50 border border-white/15 rounded-xl px-3 py-2.5 font-mono text-white" />
-            </div>
-          </div>
-          <div>
-            <label class="block text-zinc-400 mb-1">Parts / Specs Note</label>
-            <input id="int-specs" type="text" placeholder="Part numbers, torque, or notes" class="w-full bg-black/50 border border-white/15 rounded-xl px-3 py-2.5 text-white" />
-          </div>
-          <button type="submit" class="w-full bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-extrabold py-3 rounded-2xl text-sm">Add Interval</button>
-        </form>
-      `);
-    }
-
-    function submitInterval(e) {
-      e.preventDefault();
-      const odo = Number(state.vehicle.odometer);
-      const miles = Number(document.getElementById('int-miles').value);
-      const months = Number(document.getElementById('int-months').value);
-      const today = new Date().toISOString().split('T')[0];
-      const nextD = new Date();
-      nextD.setMonth(nextD.getMonth() + months);
-
-      state.intervals.push({
-        id: 'int-' + Date.now(),
-        name: document.getElementById('int-name').value.trim(),
-        category: 'Other',
-        intervalMiles: miles,
-        intervalMonths: months,
-        lastDoneOdo: odo,
-        lastDoneDate: today,
-        nextDueOdo: odo + miles,
-        nextDueDate: nextD.toISOString().split('T')[0],
-        specs: document.getElementById('int-specs').value.trim() || 'Custom reminder',
-        priority: 'normal'
+    function saveMod() {
+      const name = document.getElementById('modName').value.trim();
+      if (!name) return;
+      state.mods.unshift({
+        id: 'm_' + Date.now(),
+        name,
+        notes: document.getElementById('modNotes').value.trim()
       });
       saveState();
-      closeModal();
-      render();
-      showToast('Custom interval added');
+      closeModal('modModal');
     }
 
-    // --- Tire Tread & Pressure Modal ---
-    function openTireModal() {
-      const c = state.tires.corners;
-      openModal(`
-        <div class="flex items-center justify-between">
-          <h3 class="text-base font-extrabold text-white">Update 255/50R20 Tires</h3>
-          <button onclick="closeModal()" class="text-zinc-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
-        </div>
-        <form onsubmit="submitTires(event)" class="space-y-3 text-xs">
-          <div>
-            <label class="block text-zinc-400 mb-1">Tire Brand & Model</label>
-            <input id="tire-model" type="text" value="${state.tires.model}" class="w-full bg-black/50 border border-white/15 rounded-xl px-3 py-2.5 text-white" />
-          </div>
-          <div class="grid grid-cols-2 gap-2.5">
-            ${['FL', 'FR', 'RL', 'RR'].map(pos => `
-              <div class="bg-black/40 border border-white/10 rounded-2xl p-2.5 space-y-2">
-                <div class="font-bold text-emerald-300">${pos} Corner</div>
-                <div class="grid grid-cols-2 gap-1.5">
-                  <div>
-                    <label class="text-[10px] text-zinc-400">Tread (/32")</label>
-                    <input id="tread-${pos}" type="number" min="1" max="14" value="${c[pos].tread}" class="w-full bg-black/60 border border-white/10 rounded-lg px-2 py-1.5 font-mono text-white" />
-                  </div>
-                  <div>
-                    <label class="text-[10px] text-zinc-400">PSI</label>
-                    <input id="psi-${pos}" type="number" min="15" max="55" value="${c[pos].psi}" class="w-full bg-black/60 border border-white/10 rounded-lg px-2 py-1.5 font-mono text-white" />
-                  </div>
-                </div>
-              </div>
-            `).join('')}
-          </div>
-          <label class="flex items-center gap-2 pt-1 text-zinc-300 cursor-pointer">
-            <input id="tire-rotated-now" type="checkbox" class="rounded accent-emerald-500" />
-            <span>Reset "Last Rotation" to current odometer (${fmtNum(state.vehicle.odometer)} mi)</span>
-          </label>
-          <button type="submit" class="w-full bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-extrabold py-3 rounded-2xl text-sm">Save Tire Readings</button>
-        </form>
-      `);
-    }
-
-    function submitTires(e) {
-      e.preventDefault();
-      state.tires.model = document.getElementById('tire-model').value.trim();
-      ['FL', 'FR', 'RL', 'RR'].forEach(pos => {
-        state.tires.corners[pos] = {
-          tread: Number(document.getElementById(`tread-${pos}`).value),
-          psi: Number(document.getElementById(`psi-${pos}`).value)
-        };
-      });
-      if (document.getElementById('tire-rotated-now').checked) {
-        state.tires.lastRotationOdo = state.vehicle.odometer;
-      }
-      saveState();
-      closeModal();
-      render();
-      showToast('Tire tread & PSI updated');
-    }
-
-    // --- Mods & Inventory Actions ---
-    function cycleModStatus(id) {
-      const order = ['Planned', 'Ordered', 'Installed', 'On Hold'];
-      const mod = state.mods.find(m => m.id === id);
-      if (!mod) return;
-      const next = order[(order.indexOf(mod.status) + 1) % order.length];
-      mod.status = next;
-      saveState();
-      render();
-      showToast(`${mod.name.slice(0, 22)}... → ${next}`);
-    }
-
-    function openModModal(editId = null) {
-      const existing = editId ? state.mods.find(m => m.id === editId) : null;
-      openModal(`
-        <div class="flex items-center justify-between">
-          <h3 class="text-base font-extrabold text-white">${existing ? 'Edit Mod / Upgrade' : 'Add Mod or Upgrade'}</h3>
-          <button onclick="closeModal()" class="text-zinc-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
-        </div>
-        <form onsubmit="submitMod(event, '${editId || ''}')" class="space-y-3 text-xs">
-          <div>
-            <label class="block text-zinc-400 mb-1">Mod / Part Name *</label>
-            <input id="mod-name" type="text" required value="${existing ? existing.name : ''}" placeholder="e.g., Diode Dynamics SS3 Fog Lights" class="w-full bg-black/50 border border-white/15 rounded-xl px-3 py-2.5 text-white" />
-          </div>
-          <div class="grid grid-cols-2 gap-2.5">
-            <div>
-              <label class="block text-zinc-400 mb-1">Category</label>
-              <select id="mod-cat" class="w-full bg-black/50 border border-white/15 rounded-xl px-3 py-2.5 text-white">
-                ${['Lighting', 'Interior & Tech', 'Exterior', 'Electrical', 'Exterior & Registration', 'Performance/Utility'].map(c =>
-                  `<option ${existing?.category === c ? 'selected' : ''}>${c}</option>`
-                ).join('')}
-              </select>
-            </div>
-            <div>
-              <label class="block text-zinc-400 mb-1">Status</label>
-              <select id="mod-status" class="w-full bg-black/50 border border-white/15 rounded-xl px-3 py-2.5 text-white">
-                ${['Planned', 'Ordered', 'Installed', 'On Hold'].map(s =>
-                  `<option ${existing?.status === s ? 'selected' : ''}>${s}</option>`
-                ).join('')}
-              </select>
-            </div>
-          </div>
-          <div>
-            <label class="block text-zinc-400 mb-1">Cost ($)</label>
-            <input id="mod-cost" type="number" step="0.01" value="${existing ? existing.cost : ''}" placeholder="0.00" class="w-full bg-black/50 border border-white/15 rounded-xl px-3 py-2.5 font-mono text-white" />
-          </div>
-          <div>
-            <label class="block text-zinc-400 mb-1">Notes & Fitment Specs</label>
-            <textarea id="mod-notes" rows="2" class="w-full bg-black/50 border border-white/15 rounded-xl px-3 py-2 text-white">${existing ? existing.notes : ''}</textarea>
-          </div>
-          <button type="submit" class="w-full bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-extrabold py-3 rounded-2xl text-sm">${existing ? 'Update Mod' : 'Save Mod'}</button>
-        </form>
-      `);
-    }
-
-    function submitMod(e, editId) {
-      e.preventDefault();
-      const payload = {
-        name: document.getElementById('mod-name').value.trim(),
-        category: document.getElementById('mod-cat').value,
-        status: document.getElementById('mod-status').value,
-        cost: Number(document.getElementById('mod-cost').value || 0),
-        notes: document.getElementById('mod-notes').value.trim()
-      };
-      if (editId) {
-        const idx = state.mods.findIndex(m => m.id === editId);
-        if (idx !== -1) state.mods[idx] = { ...state.mods[idx], ...payload };
-      } else {
-        state.mods.unshift({ id: 'mod-' + Date.now(), ...payload });
-      }
-      saveState();
-      closeModal();
-      render();
-      showToast(editId ? 'Mod updated' : 'Mod added to build list');
-    }
-
-    function deleteMod(id) {
-      state.mods = state.mods.filter(m => m.id !== id);
-      saveState();
-      render();
-      showToast('Mod removed');
-    }
-
-    function updateInventoryQty(id, delta) {
-      const item = state.inventory.find(i => i.id === id);
-      if (!item) return;
-      item.qty = Math.max(0, Number(item.qty) + delta);
-      saveState();
-      render();
-    }
-
-    // --- Backup, Restore & CSV Export ---
-    function exportJSON() {
+    function exportJson() {
       const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `Pathfinder_Garage_Backup_${new Date().toISOString().split('T')[0]}.json`;
+      a.download = 'pathfinder-garage-backup.json';
       a.click();
       URL.revokeObjectURL(url);
-      showToast('JSON Backup downloaded');
+      showToast('Backup exported');
     }
 
-    function importJSON(e) {
+    function importJson(e) {
       const file = e.target.files?.[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = function(ev) {
+      reader.onload = () => {
         try {
-          const parsed = JSON.parse(ev.target.result);
-          if (!parsed.vehicle || !parsed.serviceLogs) throw new Error('Invalid backup format');
+          const parsed = JSON.parse(reader.result);
           state = { ...structuredClone(DEFAULT_STATE), ...parsed };
           saveState();
-          render();
-          showToast('Backup restored successfully');
-        } catch (err) {
-          showToast('Invalid JSON backup file');
+          showToast('Backup restored');
+        } catch {
+          showToast('Invalid JSON file');
         }
       };
       reader.readAsText(file);
     }
 
-    function exportCSV() {
-      const headers = ['Date', 'Odometer', 'Title', 'Category', 'Performed By', 'Shop', 'Cost', 'Parts', 'Notes'];
-      const rows = state.serviceLogs.map(s => [
-        s.date,
-        s.odometer,
-        `"${(s.title || '').replace(/"/g, '""')}"`,
-        `"${(s.category || '').replace(/"/g, '""')}"`,
-        s.performedByType,
-        `"${(s.shopName || '').replace(/"/g, '""')}"`,
-        Number(s.cost || 0).toFixed(2),
-        `"${(s.parts || '').replace(/"/g, '""')}"`,
-        `"${(s.notes || '').replace(/"/g, '""')}"`
-      ]);
-      const csv = [headers.join(','), ...rows.map(r => r.join(','))].join('\n');
-      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `2022_Pathfinder_Service_History_${new Date().toISOString().split('T')[0]}.csv`;
-      a.click();
-      URL.revokeObjectURL(url);
-      showToast('Service CSV exported');
+    function renderIntervals() {
+      const active = state.intervals.filter(i => !i.done);
+      const html = active.map(item => {
+        const rem = Math.max(0, item.dueMiles - state.vehicle.odometer);
+        return `
+          <div class="row-card">
+            <div class="row-main">
+              <span class="status-chip">DUE SOON</span>
+              <span class="brand-sub" style="display:inline;">Due @ ${item.dueMiles.toLocaleString()} mi</span>
+              <div class="item-title">${item.title}</div>
+              <div class="item-meta">${rem.toLocaleString()} miles remaining · Target: ${item.targetDate}</div>
+            </div>
+            <button class="btn btn-outline-accent btn-sm" onclick="toggleInterval('${item.id}')">Mark Done</button>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('dashboardIntervals').innerHTML = html || '<div class="item-meta">All intervals completed.</div>';
+      document.getElementById('allIntervalsList').innerHTML = state.intervals.map(item => `
+        <div class="row-card">
+          <div class="row-main">
+            <div class="item-title">${item.done ? '✓ ' : ''}${item.title}</div>
+            <div class="item-meta">Due @ ${item.dueMiles.toLocaleString()} mi · Target: ${item.targetDate}</div>
+          </div>
+          <button class="btn btn-sm" onclick="toggleInterval('${item.id}')">${item.done ? 'Reopen' : 'Mark Done'}</button>
+        </div>
+      `).join('');
     }
 
-    // =========================================================================
-    // 7. INITIALIZE APP
-    // =========================================================================
-    render();
+    function renderLogs() {
+      document.getElementById('maintCount').textContent = state.services.length;
+      document.getElementById('fuelCount').textContent = state.fuel.length;
+
+      const cats = ['All', 'DIY', 'Shop', 'Inspection', 'Oil & Filter', 'Fluids', 'Brakes & Tires', 'Battery/Electrical'];
+      document.getElementById('categoryChips').innerHTML = cats.map(c => `
+        <button class="filter-chip ${activeCategory === c ? 'active' : ''}" onclick="activeCategory='${c}'; renderLogs();">${c}</button>
+      `).join('');
+
+      const filtered = activeCategory === 'All'
+        ? state.services
+        : state.services.filter(s => s.category === activeCategory || (activeCategory === 'DIY' && s.by.startsWith('DIY')) || (activeCategory === 'Shop' && s.by === 'Shop'));
+
+      document.getElementById('maintenanceList').innerHTML = filtered.map(s => `
+        <div class="log-card">
+          <div class="log-top">
+            <div>
+              <span class="log-badge">${s.by}</span>
+              <span class="brand-sub" style="display:inline; margin-left:6px;">${s.category}</span>
+              <div class="item-title" style="margin-top:6px;">${s.title}</div>
+              <div class="item-meta">${s.displayDate || s.date} · ${Number(s.odometer).toLocaleString()} mi${s.shop ? ' · ' + s.shop : ''}</div>
+            </div>
+            <div style="text-align:right;">
+              <div style="font-weight:700; font-size:14px;">$${Number(s.cost || 0).toFixed(2)}</div>
+              <button class="link-btn" style="color:var(--muted); font-size:11px;" onclick="deleteService('${s.id}')">Delete</button>
+            </div>
+          </div>
+          ${s.parts ? `<div class="log-parts">Parts/Fluids: ${s.parts}</div>` : ''}
+          ${s.notes ? `<div class="item-meta">${s.notes}</div>` : ''}
+        </div>
+      `).join('') || '<div class="item-meta">No entries in this filter.</div>';
+
+      document.getElementById('fuelList').innerHTML = state.fuel.map(f => `
+        <div class="log-card">
+          <div class="log-top">
+            <div>
+              <div class="item-title">${f.date} · ${Number(f.odometer).toLocaleString()} mi</div>
+              <div class="item-meta">${Number(f.gallons).toFixed(3)} gal</div>
+            </div>
+            <div style="font-weight:700;">$${Number(f.total || 0).toFixed(2)}</div>
+          </div>
+        </div>
+      `).join('') || '<div class="item-meta">No fuel fill-ups logged yet.</div>';
+    }
+
+    function renderModsAndSpecs() {
+      document.getElementById('modsList').innerHTML = state.mods.map(m => `
+        <div class="row-card">
+          <div class="row-main">
+            <div class="item-title" style="margin-top:0;">${m.name}</div>
+            <div class="item-meta">${m.notes || ''}</div>
+          </div>
+        </div>
+      `).join('');
+
+      const renderSpecGroup = (list, targetId) => {
+        document.getElementById(targetId).innerHTML = list.map(row => `
+          <div class="spec-row">
+            <div class="spec-label">${row.label}</div>
+            <div class="spec-value-wrap">
+              <div class="spec-value">${row.value}</div>
+              <button class="copy-btn" onclick="copyText(${JSON.stringify(row.value)}, 'Copied')">Copy</button>
+            </div>
+          </div>
+        `).join('');
+      };
+
+      renderSpecGroup(state.specs.parts, 'partsSpecsList');
+      renderSpecGroup(state.specs.fluids, 'fluidsSpecsList');
+      renderSpecGroup(state.specs.wheels, 'wheelsSpecsList');
+    }
+
+    function renderAll() {
+      const odoFmt = Number(state.vehicle.odometer).toLocaleString();
+      document.getElementById('headerOdoText').textContent = `${odoFmt} mi`;
+      document.getElementById('heroOdo').textContent = odoFmt;
+      document.getElementById('heroVin').textContent = state.vehicle.vin;
+      document.getElementById('heroPlate').textContent = state.vehicle.plate;
+      document.getElementById('heroPaint').textContent = state.vehicle.paint;
+      document.getElementById('heroTitle').textContent = `${state.vehicle.year} ${state.vehicle.make} ${state.vehicle.model}`;
+      document.getElementById('heroTrim').textContent = state.vehicle.trim;
+      renderIntervals();
+      renderLogs();
+      renderModsAndSpecs();
+    }
+
+    renderAll();
   </script>
 </body>
 </html>
