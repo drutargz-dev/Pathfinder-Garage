@@ -579,9 +579,9 @@
       </div>
 
       <div>
-        <button class="plate-thumb-btn" id="openPlateModal" aria-label="Enlarge license plate AL JER4L">
+        <button class="plate-thumb-btn" id="openPlateModal" aria-label="Enlarge license plate JER4L">
           <div class="nv-plate-wrap">
-            <img id="plateThumbImg" alt="Nevada Raiders License Plate AL JER4L" />
+            <img id="plateThumbImg" alt="Nevada Raiders License Plate JER4L" />
           </div>
           <div class="plate-zoom-hint">Tap plate to enlarge</div>
         </button>
@@ -706,8 +706,8 @@
               <input type="number" id="fuelPpgInput" inputmode="decimal" step="0.001" placeholder="e.g. 3.899" />
             </div>
             <div>
-              <label style="font-size:0.7rem; color:var(--muted); display:block; margin-bottom:4px;">Total Cost ($)</label>
-              <input type="number" id="fuelTotalInput" inputmode="decimal" step="0.01" placeholder="Auto or enter total" />
+              <label style="font-size:0.7rem; color:var(--muted); display:block; margin-bottom:4px;">Total Cost ($) — optional</label>
+              <input type="number" id="fuelTotalInput" inputmode="decimal" step="0.01" placeholder="Auto-calculated" />
             </div>
             <div>
               <label style="font-size:0.7rem; color:var(--muted); display:block; margin-bottom:4px;">Tank Status</label>
@@ -749,8 +749,8 @@
           <div class="spec-box"><div class="k">Fuel & Tank</div><div class="v">87 Octane • 18.5 gal</div></div>
           <div class="spec-box"><div class="k">Tires & Cold PSI</div><div class="v">255/50R20 109V • 35 PSI</div></div>
           <div class="spec-box"><div class="k">Wheel Lug Torque</div><div class="v">83 ft-lbs (113 N·m)</div></div>
-          <div class="spec-box"><div class="k">Wiper Blades</div><div class="v">26" Driver / 18" Pass / 12" Rear</div></div>
-          <div class="spec-box"><div class="k">NV Plate</div><div class="v">AL / JER4L (Raiders)</div></div>
+          <div class="spec-box"><div class="k">Wiper Blades</div><div class="v">26" Driver / 19" Pass / 10" Rear</div></div>
+          <div class="spec-box"><div class="k">NV Plate</div><div class="v">JER4L (Raiders)</div></div>
         </div>
       </div>
 
@@ -805,9 +805,9 @@
   <div class="plate-modal" id="plateModal" role="dialog" aria-modal="true">
     <button class="plate-modal-close" id="closePlateModal" aria-label="Close">&times;</button>
     <div class="nv-plate-wrap nv-plate-large">
-      <img id="plateModalImg" alt="Nevada Raiders License Plate AL JER4L" />
+      <img id="plateModalImg" alt="Nevada Raiders License Plate JER4L" />
     </div>
-    <div class="plate-modal-caption">Nevada Specialty Plate • <strong>AL / JER4L</strong> • 2022 Nissan Pathfinder Platinum</div>
+    <div class="plate-modal-caption">Nevada Specialty Plate • <strong>JER4L</strong> • 2022 Nissan Pathfinder Platinum</div>
   </div>
 
   <script>
@@ -1004,6 +1004,21 @@
             pendingGallons = 0;
           }
         }
+      }
+    }
+
+    function syncFuelCostFields(source) {
+      const galInput = document.getElementById('fuelGalInput');
+      const ppgInput = document.getElementById('fuelPpgInput');
+      const totalInput = document.getElementById('fuelTotalInput');
+      const gal = parseFloat(galInput.value);
+      const ppg = parseFloat(ppgInput.value);
+      const total = parseFloat(totalInput.value);
+
+      if (source !== 'total' && !isNaN(gal) && gal > 0 && !isNaN(ppg) && ppg > 0) {
+        totalInput.value = (gal * ppg).toFixed(2);
+      } else if (source === 'total' && !isNaN(gal) && gal > 0 && !isNaN(total) && total >= 0) {
+        ppgInput.value = (total / gal).toFixed(3);
       }
     }
 
@@ -1281,6 +1296,9 @@
       }
     });
 
+    document.getElementById('fuelGalInput').addEventListener('input', () => syncFuelCostFields('gal'));
+    document.getElementById('fuelPpgInput').addEventListener('input', () => syncFuelCostFields('ppg'));
+    document.getElementById('fuelTotalInput').addEventListener('input', () => syncFuelCostFields('total'));
     document.getElementById('saveFuelBtn').addEventListener('click', saveFillUpEntry);
 
     document.getElementById('toggleLogSvcBtn').addEventListener('click', () => {
