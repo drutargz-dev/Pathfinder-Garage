@@ -15,7 +15,6 @@
       --surface-2: #1c1f24;
       --border: #282c33;
       --accent: #e5e9ed;
-      --accent-dim: rgba(229, 233, 237, 0.12);
       --silver: #d4d8dd;
       --text: #f3f5f7;
       --muted: #969ea8;
@@ -285,13 +284,63 @@
     .inline-form input,
     .inline-form select {
       flex: 1;
-      min-width: 120px;
+      min-width: 110px;
       background: #0d0f12;
       border: 1px solid #383e48;
       border-radius: 10px;
       padding: 9px 12px;
       color: var(--text);
-      font-size: 0.92rem;
+      font-size: 0.9rem;
+    }
+
+    .fuel-form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .fuel-form-grid input,
+    .fuel-form-grid select {
+      width: 100%;
+      background: #0d0f12;
+      border: 1px solid #383e48;
+      border-radius: 10px;
+      padding: 9px 11px;
+      color: var(--text);
+      font-size: 0.88rem;
+    }
+
+    .fuel-form-grid .full-span {
+      grid-column: 1 / -1;
+    }
+
+    .fuel-stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .fuel-stat {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+
+    .fuel-stat .k {
+      font-size: 0.68rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .fuel-stat .v {
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin-top: 3px;
+      font-variant-numeric: tabular-nums;
+      color: #ffffff;
     }
 
     /* Maintenance Items */
@@ -359,7 +408,7 @@
       cursor: pointer;
     }
 
-    /* Lists (Trips, Mods, Specs) */
+    /* Lists */
     .clean-list {
       list-style: none;
       padding: 0;
@@ -371,7 +420,7 @@
       justify-content: space-between;
       align-items: center;
       gap: 10px;
-      padding: 10px 0;
+      padding: 11px 0;
       border-bottom: 1px solid var(--border);
       font-size: 0.85rem;
     }
@@ -379,6 +428,15 @@
     .clean-list li:last-child {
       border-bottom: none;
       padding-bottom: 2px;
+    }
+
+    .del-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 0.85rem;
+      padding: 2px 6px;
+      cursor: pointer;
     }
 
     .status-chip {
@@ -435,7 +493,7 @@
       margin-top: 3px;
     }
 
-    /* Fixed Bottom Navigation Bar */
+    /* Fixed Bottom Navigation Bar (5 Tabs) */
     .bottom-nav {
       position: fixed;
       left: 0;
@@ -461,15 +519,15 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 4px;
-      font-size: 0.7rem;
+      gap: 3px;
+      font-size: 0.66rem;
       font-weight: 600;
       cursor: pointer;
     }
 
     .nav-btn svg {
-      width: 22px;
-      height: 22px;
+      width: 20px;
+      height: 20px;
       stroke: currentColor;
       fill: none;
       stroke-width: 2;
@@ -504,7 +562,7 @@
       </div>
     </div>
 
-    <!-- TAB 1: GARAGE (Odometer, Next Due, Recent Trips) -->
+    <!-- TAB 1: GARAGE (Keep clean look from screenshot) -->
     <section id="tab-garage" class="tab-view active">
       <div class="card">
         <div class="card-header">
@@ -516,7 +574,7 @@
             <span class="odo-value" id="odoDisplay">0</span>
             <span class="odo-unit">mi</span>
           </div>
-          <button class="btn" id="syncClipboardBtn">Sync Trips</button>
+          <button class="btn" onclick="switchTab('fuel')">Fuel Log →</button>
         </div>
 
         <div class="inline-form" id="odoEditor">
@@ -557,7 +615,7 @@
           <button class="btn btn-sm" id="toggleLogSvcBtn">+ Log Work</button>
         </div>
         <div class="inline-form" id="svcLogForm">
-          <input type="text" id="svcNoteInput" placeholder="e.g., Pennzoil Ultra Platinum 0W-20 + OEM filter" />
+          <input type="text" id="svcNoteInput" placeholder="e.g., Full synthetic 0W-20 + OEM filter" />
           <input type="number" id="svcCostInput" inputmode="decimal" placeholder="Cost ($)" style="max-width:105px" />
           <button class="btn btn-accent" id="saveSvcLogBtn">Add</button>
         </div>
@@ -585,7 +643,71 @@
       </div>
     </section>
 
-    <!-- TAB 4: VEHICLE SPECS & BACKUP -->
+    <!-- TAB 4: FUEL & FILL-UPS (Carfax-Style Log) -->
+    <section id="tab-fuel" class="tab-view">
+      <div class="card">
+        <div class="card-header">
+          <span class="card-label">Fuel Summary</span>
+          <button class="btn btn-sm btn-accent" id="toggleFuelFormBtn">+ Log Fill-Up</button>
+        </div>
+
+        <div class="fuel-stats-grid">
+          <div class="fuel-stat"><div class="k">Last MPG</div><div class="v" id="fuelLastMpg">—</div></div>
+          <div class="fuel-stat"><div class="k">Average MPG</div><div class="v" id="fuelAvgMpg">—</div></div>
+          <div class="fuel-stat"><div class="k">Total Fuel Spent</div><div class="v" id="fuelTotalCost">$0.00</div></div>
+          <div class="fuel-stat"><div class="k">Logged Fill-Ups</div><div class="v" id="fuelCount">0</div></div>
+        </div>
+
+        <div id="fuelFormWrap" style="display:none; margin-top:14px; padding-top:14px; border-top:1px solid var(--border);">
+          <div class="fuel-form-grid">
+            <div>
+              <label style="font-size:0.7rem; color:var(--muted); display:block; margin-bottom:4px;">Date</label>
+              <input type="date" id="fuelDateInput" />
+            </div>
+            <div>
+              <label style="font-size:0.7rem; color:var(--muted); display:block; margin-bottom:4px;">Odometer (mi)</label>
+              <input type="number" id="fuelOdoInput" inputmode="numeric" placeholder="e.g. 24850" />
+            </div>
+            <div>
+              <label style="font-size:0.7rem; color:var(--muted); display:block; margin-bottom:4px;">Gallons</label>
+              <input type="number" id="fuelGalInput" inputmode="decimal" step="0.001" placeholder="e.g. 15.20" />
+            </div>
+            <div>
+              <label style="font-size:0.7rem; color:var(--muted); display:block; margin-bottom:4px;">Price / Gal ($)</label>
+              <input type="number" id="fuelPpgInput" inputmode="decimal" step="0.001" placeholder="e.g. 3.899" />
+            </div>
+            <div>
+              <label style="font-size:0.7rem; color:var(--muted); display:block; margin-bottom:4px;">Total Cost ($)</label>
+              <input type="number" id="fuelTotalInput" inputmode="decimal" step="0.01" placeholder="Auto or enter total" />
+            </div>
+            <div>
+              <label style="font-size:0.7rem; color:var(--muted); display:block; margin-bottom:4px;">Tank Status</label>
+              <select id="fuelFullTankInput">
+                <option value="full">Full Tank</option>
+                <option value="partial">Partial Fill-Up</option>
+              </select>
+            </div>
+            <div class="full-span">
+              <label style="font-size:0.7rem; color:var(--muted); display:block; margin-bottom:4px;">Station / Notes (optional)</label>
+              <input type="text" id="fuelNotesInput" placeholder="e.g., Wells / Elko • Regular 87" />
+            </div>
+          </div>
+          <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:10px;">
+            <button class="btn btn-accent" id="saveFuelBtn">Save Fill-Up</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="card-label">Fill-Up History</span>
+          <span style="font-size:0.72rem; color:var(--muted)">18.5 gal tank</span>
+        </div>
+        <ul class="clean-list" id="fuelHistoryList"></ul>
+      </div>
+    </section>
+
+    <!-- TAB 5: VEHICLE SPECS & BACKUP -->
     <section id="tab-vehicle" class="tab-view">
       <div class="card">
         <div class="card-header">
@@ -595,11 +717,11 @@
           <div class="spec-box"><div class="k">Engine</div><div class="v">3.5L VQ35DD V6 (284 hp)</div></div>
           <div class="spec-box"><div class="k">Transmission</div><div class="v">9-Speed Auto • Int. 4WD</div></div>
           <div class="spec-box"><div class="k">Motor Oil</div><div class="v">0W-20 Full Synth (5.4 qt)</div></div>
+          <div class="spec-box"><div class="k">Fuel Tank</div><div class="v">18.5 gal • Regular 87</div></div>
           <div class="spec-box"><div class="k">Tires & Cold PSI</div><div class="v">255/50R20 109V • 35 PSI</div></div>
           <div class="spec-box"><div class="k">Wheel Lug Torque</div><div class="v">83 ft-lbs (113 N·m)</div></div>
           <div class="spec-box"><div class="k">Wiper Blades</div><div class="v">26" Driver / 18" Pass / 12" Rear</div></div>
           <div class="spec-box"><div class="k">NV Plate</div><div class="v">AL / JER4L (Raiders)</div></div>
-          <div class="spec-box"><div class="k">Color</div><div class="v">Obsidian Green Pearl</div></div>
         </div>
       </div>
 
@@ -626,7 +748,7 @@
     </section>
   </div>
 
-  <!-- Fixed Bottom Navigation Bar -->
+  <!-- Fixed Bottom Navigation Bar (5 Tabs) -->
   <nav class="bottom-nav" aria-label="Primary Navigation">
     <button class="nav-btn active" data-tab="garage" onclick="switchTab('garage')">
       <svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
@@ -639,6 +761,10 @@
     <button class="nav-btn" data-tab="mods" onclick="switchTab('mods')">
       <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
       <span>Mods</span>
+    </button>
+    <button class="nav-btn" data-tab="fuel" onclick="switchTab('fuel')">
+      <svg viewBox="0 0 24 24"><path d="M3 22h12"/><path d="M4 22V6a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16"/><path d="M14 10h2a2 2 0 0 1 2 2v5a1.5 1.5 0 0 0 3 0V8l-3-3"/></svg>
+      <span>Fuel</span>
     </button>
     <button class="nav-btn" data-tab="vehicle" onclick="switchTab('vehicle')">
       <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
@@ -656,13 +782,11 @@
   </div>
 
   <script>
-    // Set this to './jer4l-plate.jpg' (if uploaded to your GitHub repo) OR paste your full 'data:image/jpeg;base64,...' string
     const PLATE_IMAGE_URL = './jer4l-plate.jpg';
-
     document.getElementById('plateThumbImg').src = PLATE_IMAGE_URL;
     document.getElementById('plateModalImg').src = PLATE_IMAGE_URL;
 
-    const STORAGE_KEY = 'pathfinder_garage_state_v3';
+    const STORAGE_KEY = 'pathfinder_garage_state_v6';
 
     const DEFAULT_SERVICES = [
       { id: 'oil', name: 'Full Synthetic Oil & Filter (0W-20)', interval: 5000, lastDone: 0 },
@@ -686,13 +810,17 @@
 
     function loadState() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('pathfinder_garage_state_v2');
+        const raw = localStorage.getItem(STORAGE_KEY)
+          || localStorage.getItem('pathfinder_garage_state_v5')
+          || localStorage.getItem('pathfinder_garage_state_v4')
+          || localStorage.getItem('pathfinder_garage_state_v3');
         if (raw) {
           const parsed = JSON.parse(raw);
           return {
             odometer: Number(parsed.odometer) || 0,
             services: Array.isArray(parsed.services) ? parsed.services : JSON.parse(JSON.stringify(DEFAULT_SERVICES)),
             trips: Array.isArray(parsed.trips) ? parsed.trips : [],
+            fuelLogs: Array.isArray(parsed.fuelLogs) ? parsed.fuelLogs : (Array.isArray(parsed.fillups) ? parsed.fillups : []),
             serviceLogs: Array.isArray(parsed.serviceLogs) ? parsed.serviceLogs : [],
             mods: Array.isArray(parsed.mods) ? parsed.mods : JSON.parse(JSON.stringify(DEFAULT_MODS))
           };
@@ -702,6 +830,7 @@
         odometer: 0,
         services: JSON.parse(JSON.stringify(DEFAULT_SERVICES)),
         trips: [],
+        fuelLogs: [],
         serviceLogs: [],
         mods: JSON.parse(JSON.stringify(DEFAULT_MODS))
       };
@@ -725,10 +854,13 @@
       document.querySelectorAll('.nav-btn').forEach(el => el.classList.remove('active'));
       document.getElementById(`tab-${tabName}`).classList.add('active');
       document.querySelector(`.nav-btn[data-tab="${tabName}"]`).classList.add('active');
+      if (tabName === 'fuel' && !document.getElementById('fuelDateInput').value) {
+        document.getElementById('fuelDateInput').value = new Date().toISOString().slice(0, 10);
+      }
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function addMiles(miles, source = 'CarPlay Auto-Log') {
+    function addMiles(miles, source = 'Drive') {
       const rounded = Math.round(Number(miles));
       if (!rounded || rounded <= 0) return;
 
@@ -750,7 +882,7 @@
       showBanner(`+${rounded} mi logged (${source}) → ${state.odometer.toLocaleString()} mi`);
     }
 
-    function setExactOdometer(val) {
+    function setExactOdometer(val, silent = false) {
       const num = Math.round(Number(val));
       if (isNaN(num) || num < 0) return;
       const diff = num - state.odometer;
@@ -760,7 +892,101 @@
       });
       saveState();
       render();
-      showBanner(`Odometer updated to ${num.toLocaleString()} mi`);
+      if (!silent) showBanner(`Odometer updated to ${num.toLocaleString()} mi`);
+    }
+
+    function recalculateAllMpg() {
+      // Sort ascending by odometer to compute accurate tank-to-tank MPG across months of history
+      const asc = [...state.fuelLogs].sort((a, b) => a.odo - b.odo);
+      let pendingMiles = 0;
+      let pendingGallons = 0;
+
+      for (const entry of asc) {
+        entry.milesDriven = null;
+        entry.mpg = null;
+      }
+
+      for (let i = 1; i < asc.length; i++) {
+        const prev = asc[i - 1];
+        const curr = asc[i];
+        const delta = curr.odo - prev.odo;
+        if (delta > 0) {
+          pendingMiles += delta;
+          pendingGallons += Number(curr.gallons) || 0;
+          if (curr.fullTank !== false && pendingGallons > 0) {
+            curr.milesDriven = pendingMiles;
+            curr.mpg = +(pendingMiles / pendingGallons).toFixed(1);
+            pendingMiles = 0;
+            pendingGallons = 0;
+          }
+        }
+      }
+    }
+
+    function saveFillUpEntry() {
+      const dateStr = document.getElementById('fuelDateInput').value || new Date().toISOString().slice(0, 10);
+      const odo = Math.round(Number(document.getElementById('fuelOdoInput').value));
+      const gallons = parseFloat(document.getElementById('fuelGalInput').value);
+      let ppg = parseFloat(document.getElementById('fuelPpgInput').value);
+      let total = parseFloat(document.getElementById('fuelTotalInput').value);
+      const fullTank = document.getElementById('fuelFullTankInput').value === 'full';
+      const notes = document.getElementById('fuelNotesInput').value.trim();
+
+      if (isNaN(odo) || odo <= 0 || isNaN(gallons) || gallons <= 0) {
+        showBanner('Enter both odometer miles and gallons');
+        return;
+      }
+
+      if ((isNaN(total) || total <= 0) && !isNaN(ppg) && ppg > 0) {
+        total = +(gallons * ppg).toFixed(2);
+      } else if ((isNaN(ppg) || ppg <= 0) && !isNaN(total) && total > 0) {
+        ppg = +(total / gallons).toFixed(3);
+      }
+
+      const [y, m, d] = dateStr.split('-').map(Number);
+      const formattedDate = new Date(y, (m || 1) - 1, d || 1).toLocaleDateString([], {
+        month: 'short',
+        day: 'numeric',
+        year: 'numeric'
+      });
+
+      state.fuelLogs.push({
+        id: Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+        rawDate: dateStr,
+        date: formattedDate,
+        odo,
+        gallons: +gallons.toFixed(3),
+        ppg: !isNaN(ppg) && ppg > 0 ? +ppg.toFixed(3) : null,
+        total: !isNaN(total) && total > 0 ? +total.toFixed(2) : null,
+        fullTank,
+        notes
+      });
+
+      recalculateAllMpg();
+      state.fuelLogs.sort((a, b) => b.odo - a.odo || b.rawDate.localeCompare(a.rawDate));
+
+      if (odo > state.odometer) {
+        setExactOdometer(odo, true);
+      } else {
+        saveState();
+        render();
+      }
+
+      document.getElementById('fuelOdoInput').value = '';
+      document.getElementById('fuelGalInput').value = '';
+      document.getElementById('fuelPpgInput').value = '';
+      document.getElementById('fuelTotalInput').value = '';
+      document.getElementById('fuelNotesInput').value = '';
+      document.getElementById('fuelFormWrap').style.display = 'none';
+      showBanner(`Fill-up saved at ${odo.toLocaleString()} mi`);
+    }
+
+    function deleteFuelEntry(id) {
+      state.fuelLogs = state.fuelLogs.filter(f => f.id !== id);
+      recalculateAllMpg();
+      saveState();
+      render();
+      showBanner('Fill-up removed');
     }
 
     function resetService(id) {
@@ -860,6 +1086,48 @@
         });
       }
 
+      // Fuel Summary & Full History
+      const mpgList = state.fuelLogs.filter(f => typeof f.mpg === 'number' && f.mpg > 0);
+      const totalSpent = state.fuelLogs.reduce((sum, f) => sum + (Number(f.total) || 0), 0);
+      document.getElementById('fuelLastMpg').textContent = mpgList.length ? `${mpgList[0].mpg} MPG` : '—';
+      document.getElementById('fuelAvgMpg').textContent = mpgList.length
+        ? `${(mpgList.reduce((s, f) => s + f.mpg, 0) / mpgList.length).toFixed(1)} MPG`
+        : '—';
+      document.getElementById('fuelTotalCost').textContent = `$${totalSpent.toFixed(2)}`;
+      document.getElementById('fuelCount').textContent = state.fuelLogs.length;
+
+      const fuelHist = document.getElementById('fuelHistoryList');
+      fuelHist.innerHTML = '';
+      if (!state.fuelLogs.length) {
+        fuelHist.innerHTML = '<li style="color:var(--muted)">No fill-ups logged yet. Tap "+ Log Fill-Up" to start building your multi-month fuel history.</li>';
+      } else {
+        state.fuelLogs.forEach(f => {
+          const metaParts = [
+            `${f.gallons} gal`,
+            f.ppg ? `$${Number(f.ppg).toFixed(3)}/gal` : null,
+            f.milesDriven ? `${f.milesDriven.toLocaleString()} mi` : null,
+            f.fullTank === false ? 'Partial tank' : null,
+            f.notes || null
+          ].filter(Boolean);
+
+          const li = document.createElement('li');
+          li.innerHTML = `
+            <div>
+              <strong>${f.odo.toLocaleString()} mi</strong> <span style="color:var(--muted)">• ${f.date}</span>
+              <div style="font-size:0.74rem; color:var(--muted); margin-top:2px">${metaParts.join(' • ')}</div>
+            </div>
+            <div style="text-align:right; display:flex; align-items:center; gap:8px;">
+              <div>
+                <div style="font-weight:700; color:#ffffff">${f.total ? '$' + Number(f.total).toFixed(2) : '—'}</div>
+                <div style="font-size:0.72rem; color:var(--silver)">${f.mpg ? f.mpg + ' MPG' : 'Baseline'}</div>
+              </div>
+              <button class="del-btn" onclick="deleteFuelEntry('${f.id}')" aria-label="Delete fill-up">&times;</button>
+            </div>
+          `;
+          fuelHist.appendChild(li);
+        });
+      }
+
       const histList = document.getElementById('serviceHistoryList');
       histList.innerHTML = '';
       if (!state.serviceLogs.length) {
@@ -895,40 +1163,6 @@
       });
     }
 
-    function checkUrlMiles() {
-      const params = new URLSearchParams(window.location.search);
-      const raw = params.get('addMiles');
-      if (raw) {
-        const miles = parseFloat(raw);
-        if (!isNaN(miles) && miles > 0) addMiles(miles, 'CarPlay URL Sync');
-        window.history.replaceState({}, document.title, window.location.pathname);
-      }
-    }
-
-    async function checkClipboardMiles(manual = false) {
-      if (!navigator.clipboard || !navigator.clipboard.readText) {
-        if (manual) showBanner('Clipboard access unavailable');
-        return;
-      }
-      try {
-        const text = (await navigator.clipboard.readText()).trim();
-        const match = text.match(/^PATHFINDER_MILES:(\d+(?:\.\d+)?)$/);
-        if (match) {
-          const miles = parseFloat(match[1]);
-          await navigator.clipboard.writeText('');
-          if (!isNaN(miles) && miles > 0) {
-            addMiles(miles, 'CarPlay Auto-Log');
-          } else if (manual) {
-            showBanner('No new trip miles on clipboard');
-          }
-        } else if (manual) {
-          showBanner('No pending CarPlay trip found on clipboard');
-        }
-      } catch (err) {
-        if (manual) showBanner('Tap "Allow Paste" when iOS prompts to sync miles');
-      }
-    }
-
     // Event Listeners
     document.getElementById('toggleEditBtn').addEventListener('click', () => {
       const editor = document.getElementById('odoEditor');
@@ -945,13 +1179,27 @@
       document.getElementById('odoEditor').classList.remove('open');
     });
 
-    document.getElementById('syncClipboardBtn').addEventListener('click', () => checkClipboardMiles(true));
-
     document.getElementById('clearTripsBtn').addEventListener('click', () => {
       state.trips = [];
       saveState();
       render();
     });
+
+    document.getElementById('toggleFuelFormBtn').addEventListener('click', () => {
+      const wrap = document.getElementById('fuelFormWrap');
+      const open = wrap.style.display === 'none';
+      wrap.style.display = open ? 'block' : 'none';
+      if (open) {
+        if (!document.getElementById('fuelDateInput').value) {
+          document.getElementById('fuelDateInput').value = new Date().toISOString().slice(0, 10);
+        }
+        if (state.odometer > 0 && !document.getElementById('fuelOdoInput').value) {
+          document.getElementById('fuelOdoInput').value = state.odometer;
+        }
+      }
+    });
+
+    document.getElementById('saveFuelBtn').addEventListener('click', saveFillUpEntry);
 
     document.getElementById('toggleLogSvcBtn').addEventListener('click', () => {
       document.getElementById('svcLogForm').classList.toggle('open');
@@ -1024,13 +1272,7 @@
       if (e.target === plateModal) plateModal.classList.remove('open');
     });
 
-    // Boot
     render();
-    checkUrlMiles();
-    window.addEventListener('load', () => checkClipboardMiles(false));
-    document.addEventListener('visibilitychange', () => {
-      if (document.visibilityState === 'visible') checkClipboardMiles(false);
-    });
   </script>
 </body>
 </html>
