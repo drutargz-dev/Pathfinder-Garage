@@ -6,7 +6,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Pathfinder Garage" />
-  <meta name="theme-color" content="#0d1110" />
+  <meta name="theme-color" content="#0c100f" />
   <title>Pathfinder Garage — 2022 Nissan Pathfinder Platinum</title>
   <style>
     :root {
@@ -41,7 +41,6 @@
       margin: 0 auto;
     }
 
-    /* Header & Vehicle Card */
     .header {
       display: flex;
       align-items: center;
@@ -51,7 +50,7 @@
     }
 
     .vehicle-title h1 {
-      font-size: 1.35rem;
+      font-size: 1.32rem;
       font-weight: 800;
       margin: 0;
       letter-spacing: -0.02em;
@@ -79,11 +78,11 @@
 
     .nv-plate {
       position: relative;
-      width: 128px;
+      width: 136px;
       aspect-ratio: 2 / 1;
       border-radius: 7px;
       overflow: hidden;
-      background: #111;
+      background: #0d0d0d;
       border: 1.5px solid #6c7278;
       box-shadow: 0 4px 14px rgba(0, 0, 0, 0.55);
       user-select: none;
@@ -96,26 +95,27 @@
       display: block;
     }
 
-    /* Masks sample numbers on the official image while keeping NV header, Raiders shield & bottom text */
-    .nv-plate-mask {
+    /* Starts after the stacked AL so NEVADA, Shield, stacked AL, and bottom text stay visible */
+    .nv-plate-slot {
       position: absolute;
-      left: 33%;
-      top: 23%;
-      width: 63%;
-      height: 55%;
-      background: radial-gradient(ellipse at center, #141414 55%, #0b0b0b 100%);
-      border-radius: 4px;
+      left: 41%;
+      top: 31%;
+      width: 51%;
+      height: 38%;
+      background: #0e0e0e;
+      box-shadow: 0 0 6px 4px #0e0e0e;
+      border-radius: 2px;
       display: flex;
       align-items: center;
       justify-content: center;
     }
 
     .nv-plate-text {
-      font-family: "SF Pro Condensed", "Arial Narrow", "Impact", sans-serif;
+      font-family: "Arial Narrow", "Roboto Condensed", "Impact", sans-serif;
       font-weight: 900;
-      font-size: 1.32rem;
+      font-size: 1.12rem;
       letter-spacing: 0.08em;
-      color: #f3f5f7;
+      color: #f4f6f8;
       text-shadow:
         0 1px 0 #7b8086,
         0 2px 3px rgba(0, 0, 0, 0.95);
@@ -130,11 +130,11 @@
       margin-top: 4px;
     }
 
-    /* Fullscreen Lightbox Modal for Enlarged Plate */
+    /* Fullscreen Lightbox Modal */
     .plate-modal {
       position: fixed;
       inset: 0;
-      background: rgba(5, 8, 7, 0.88);
+      background: rgba(5, 8, 7, 0.9);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       display: none;
@@ -167,11 +167,15 @@
       width: min(92vw, 440px);
       border-radius: 14px;
       border: 2.5px solid #9aa1a8;
-      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.8);
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.85);
+    }
+
+    .nv-plate-large .nv-plate-slot {
+      box-shadow: 0 0 10px 7px #0e0e0e;
     }
 
     .nv-plate-large .nv-plate-text {
-      font-size: clamp(2.8rem, 11vw, 4.1rem);
+      font-size: clamp(2.3rem, 9.5vw, 3.4rem);
       text-shadow:
         0 1.5px 0 #8d9399,
         0 3px 6px rgba(0, 0, 0, 0.95);
@@ -266,7 +270,6 @@
       font-size: 0.8rem;
     }
 
-    /* Toast Banner */
     .sync-banner {
       display: none;
       background: var(--accent-dim);
@@ -283,7 +286,6 @@
       display: block;
     }
 
-    /* Inline Odometer Editor */
     .odo-editor {
       display: none;
       margin-top: 12px;
@@ -307,7 +309,6 @@
       font-weight: 700;
     }
 
-    /* Maintenance Items */
     .maint-item {
       padding: 12px 0;
       border-bottom: 1px solid var(--card-border);
@@ -371,7 +372,6 @@
       cursor: pointer;
     }
 
-    /* Trip Log */
     .trip-list {
       list-style: none;
       padding: 0;
@@ -395,7 +395,6 @@
   <div class="container">
     <div id="syncBanner" class="sync-banner"></div>
 
-    <!-- Header -->
     <div class="header">
       <div class="vehicle-title">
         <h1>2022 Pathfinder Platinum</h1>
@@ -409,7 +408,7 @@
               src="https://static.clubs.nfl.com/image/private/f_auto/raiders/eb5hgtnwapguozllwjdb"
               alt="Official Nevada Las Vegas Raiders License Plate"
             />
-            <div class="nv-plate-mask">
+            <div class="nv-plate-slot">
               <span class="nv-plate-text">JER4L</span>
             </div>
           </div>
@@ -418,7 +417,6 @@
       </div>
     </div>
 
-    <!-- Odometer Card -->
     <div class="card">
       <div class="card-header">
         <span class="card-label">Current Odometer</span>
@@ -445,7 +443,6 @@
       </div>
     </div>
 
-    <!-- Maintenance Schedule -->
     <div class="card">
       <div class="card-header">
         <span class="card-label">Maintenance Intervals</span>
@@ -453,7 +450,6 @@
       <div id="maintList"></div>
     </div>
 
-    <!-- Recent Logged Drives -->
     <div class="card">
       <div class="card-header">
         <span class="card-label">Recent Mileage Log</span>
@@ -462,7 +458,6 @@
     </div>
   </div>
 
-  <!-- Enlarged License Plate Modal -->
   <div class="plate-modal" id="plateModal" role="dialog" aria-modal="true">
     <button class="plate-modal-close" id="closePlateModal" aria-label="Close">&times;</button>
     <div class="nv-plate nv-plate-large">
@@ -470,11 +465,11 @@
         src="https://static.clubs.nfl.com/image/private/f_auto/raiders/eb5hgtnwapguozllwjdb"
         alt="Official Nevada Las Vegas Raiders License Plate JER4L"
       />
-      <div class="nv-plate-mask">
+      <div class="nv-plate-slot">
         <span class="nv-plate-text">JER4L</span>
       </div>
     </div>
-    <div class="plate-modal-caption">Nevada Specialty Plate • <strong>JER4L</strong> • 2022 Nissan Pathfinder Platinum</div>
+    <div class="plate-modal-caption">Nevada Specialty Plate • <strong>AL / JER4L</strong> • 2022 Nissan Pathfinder Platinum</div>
   </div>
 
   <script>
@@ -545,7 +540,6 @@
       if (isNaN(num) || num < 0) return;
       const diff = num - state.odometer;
       state.odometer = num;
-      // If setting initial baseline from 0, align service baselines unless already customized
       state.services.forEach(s => {
         if (s.lastDone === 0 && diff > 0) s.lastDone = num;
       });
@@ -622,7 +616,6 @@
       }
     }
 
-    // 1. Handle ?addMiles= URL fallback if opened via Safari link
     function checkUrlMiles() {
       const params = new URLSearchParams(window.location.search);
       const raw = params.get('addMiles');
@@ -635,7 +628,6 @@
       }
     }
 
-    // 2. Handle PATHFINDER_MILES:X from iOS Shortcuts Clipboard (for Home Screen PWA)
     async function checkClipboardMiles(manual = false) {
       if (!navigator.clipboard || !navigator.clipboard.readText) {
         if (manual) showBanner('Clipboard access unavailable');
@@ -660,7 +652,6 @@
       }
     }
 
-    // UI Controls
     document.getElementById('toggleEditBtn').addEventListener('click', () => {
       const editor = document.getElementById('odoEditor');
       const input = document.getElementById('odoInput');
@@ -681,7 +672,6 @@
       checkClipboardMiles(true);
     });
 
-    // License Plate Lightbox Modal
     const plateModal = document.getElementById('plateModal');
     document.getElementById('openPlateModal').addEventListener('click', () => {
       plateModal.classList.add('open');
@@ -693,7 +683,6 @@
       if (e.target === plateModal) plateModal.classList.remove('open');
     });
 
-    // Boot
     render();
     checkUrlMiles();
     window.addEventListener('load', () => checkClipboardMiles(false));
