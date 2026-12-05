@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#0d1015" />
+  <meta name="theme-color" content="#0b0e12" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Pathfinder Garage" />
@@ -23,14 +23,16 @@
       background: linear-gradient(180deg, #171d26 0%, #0b0e12 320px);
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+      -webkit-font-smoothing: antialiased;
       padding-bottom: calc(76px + env(safe-area-inset-bottom));
     }
+    /* Crisp solid top header (no blur artifacts) */
     .topbar {
       position: sticky; top: 0; z-index: 30; display: flex; align-items: center;
       justify-content: space-between; gap: 10px;
-      padding: calc(10px + env(safe-area-inset-top)) 14px 10px;
-      background: rgba(11,14,18,.92); backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--border);
+      padding: calc(10px + env(safe-area-inset-top)) 16px 10px;
+      background: #0b0e12;
+      border-bottom: 1px solid var(--border);
     }
     .brand { display: flex; align-items: center; gap: 10px; }
     .brand-icon {
@@ -44,12 +46,6 @@
       background: var(--red-soft); color: #ff6b8b; border: 1px solid rgba(195,0,47,.45);
     }
     .brand-sub { font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .odo-pill {
-      padding: 6px 10px; border-radius: 999px; background: var(--surface);
-      border: 1px solid var(--border-strong); color: var(--silver);
-      font: 600 12px ui-monospace, SFMono-Regular, Menlo, monospace;
-      white-space: nowrap; flex-shrink: 0; cursor: pointer;
-    }
     .container { max-width: 720px; margin: 0 auto; padding: 14px 16px 0; display: flex; flex-direction: column; gap: 14px; }
     .view { display: none; flex-direction: column; gap: 14px; }
     .view.active { display: flex; }
@@ -63,18 +59,19 @@
       padding: 5px 10px; border-radius: 999px; margin-bottom: 10px;
     }
     .paint-dot { width: 10px; height: 10px; border-radius: 50%; background: #1e3328; border: 1px solid #6ee7b7; }
-    .hero-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
-    .hero-title { margin: 0; font-size: 21px; font-weight: 800; line-height: 1.2; }
-    .hero-trim { margin: 5px 0 0; font-size: 12.5px; color: var(--muted); }
-    .raiders-plate {
-      min-width: 102px; background: linear-gradient(180deg, #dce2ea 0%, #99a3b1 50%, #cfd6df 100%);
-      color: #090b0d; border-radius: 9px; padding: 5px 8px 6px; text-align: center;
-      border: 2px solid #090b0d; box-shadow: 0 3px 10px rgba(0,0,0,.45); flex-shrink: 0;
+    .hero-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+    .hero-title { margin: 0; font-size: 20px; font-weight: 800; line-height: 1.2; }
+    .hero-trim { margin: 5px 0 0; font-size: 12.5px; color: var(--muted); line-height: 1.35; }
+    .plate-wrap {
+      width: 126px;
+      flex-shrink: 0;
+      filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.55));
     }
-    .raiders-top { display: flex; align-items: center; justify-content: space-between; gap: 4px; border-bottom: 1px solid rgba(9,11,13,.25); padding-bottom: 2px; margin-bottom: 3px; }
-    .raiders-state { font-size: 8.5px; font-weight: 900; letter-spacing: .08em; }
-    .raiders-shield { font-size: 7.5px; font-weight: 900; background: #090b0d; color: #e2e8f0; padding: 1px 4px; border-radius: 3px; }
-    .raiders-tag { font: 900 15px/1.15 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .08em; }
+    .plate-wrap svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
     .box-row {
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
       padding: 10px 12px; border-radius: 12px; background: rgba(0,0,0,.32);
@@ -127,12 +124,12 @@
     .spec-label { font-size: 12px; color: var(--muted); font-weight: 600; }
     .spec-val-wrap { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
     .spec-val { font: 13px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--silver); overflow-wrap: break-word; word-break: break-word; flex: 1; }
-    .copy-btn { background: rgba(255,255,255,.06); border: 1px solid var(--border); color: var(--silver); border-radius: 8px; padding: 4px 8px; font-size: 11px; flex-shrink: 0; cursor: pointer; }
+    .copy-btn { background: rgba(255,255,255,.06); border: 1px solid var(--border); color: var(--silver); border-radius: 8px; padding: 5px 10px; font-size: 11px; font-weight: 600; flex-shrink: 0; cursor: pointer; }
     .bottom-nav {
       position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
       display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 4px;
       padding: 6px 8px calc(8px + env(safe-area-inset-bottom));
-      background: rgba(13,17,23,.92); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      background: #0d1117;
       border-top: 1px solid rgba(255,255,255,.09);
     }
     .nav-btn {
@@ -171,7 +168,6 @@
         <div class="brand-sub">2022 Platinum · Obsidian Green</div>
       </div>
     </div>
-    <button class="odo-pill" onclick="openOdoModal()"><span id="headerOdoText">87,447 mi</span></button>
   </header>
   <div class="toast" id="toast">Copied</div>
   <main class="container">
@@ -183,14 +179,47 @@
             <h1 class="hero-title">2022 Nissan Pathfinder</h1>
             <p class="hero-trim">Platinum 4WD · 3.5L VQ35DD V6 · 9-Speed Auto</p>
           </div>
-          <div class="raiders-plate">
-            <div class="raiders-top"><span class="raiders-state">NEVADA</span><span class="raiders-shield">LV RAIDERS</span></div>
-            <span class="raiders-tag">JER4L</span>
+          <!-- Authentic Nevada Las Vegas Raiders Plate Replica -->
+          <div class="plate-wrap" aria-label="Nevada Las Vegas Raiders license plate JER4L">
+            <svg viewBox="0 0 360 185" xmlns="http://www.w3.org/2000/svg" role="img">
+              <rect x="2" y="2" width="356" height="181" rx="18" fill="#07080a" stroke="#475569" stroke-width="2"/>
+              <rect x="11" y="11" width="338" height="163" rx="12" fill="#07080a" stroke="#ffffff" stroke-width="4.5"/>
+              <!-- Mounting bolt holes -->
+              <circle cx="72" cy="30" r="5" fill="#ffffff"/>
+              <circle cx="288" cy="30" r="5" fill="#ffffff"/>
+              <circle cx="72" cy="157" r="5" fill="#ffffff"/>
+              <circle cx="288" cy="157" r="5" fill="#ffffff"/>
+              <!-- NEVADA header -->
+              <text x="180" y="42" text-anchor="middle" fill="#cbd5e1" font-family="Arial Black, Impact, sans-serif" font-weight="900" font-size="27" letter-spacing="3">NEVADA</text>
+              <!-- Raiders Shield Emblem -->
+              <g transform="translate(26, 52)">
+                <!-- Crossed Swords -->
+                <line x1="6" y1="16" x2="78" y2="76" stroke="#cbd5e1" stroke-width="4.5" stroke-linecap="round"/>
+                <line x1="78" y1="16" x2="6" y2="76" stroke="#cbd5e1" stroke-width="4.5" stroke-linecap="round"/>
+                <circle cx="6" cy="16" r="4" fill="#ffffff"/>
+                <circle cx="78" cy="16" r="4" fill="#ffffff"/>
+                <!-- Outer White & Inner Black Shield -->
+                <path d="M12,10 Q42,2 72,10 L70,46 Q68,72 42,86 Q16,72 14,46 Z" fill="#ffffff"/>
+                <path d="M16,14 Q42,7 68,14 L66,45 Q64,68 42,81 Q20,68 18,45 Z" fill="#07080a"/>
+                <!-- RAIDERS Banner -->
+                <text x="42" y="27" text-anchor="middle" fill="#ffffff" font-family="Arial Black, sans-serif" font-weight="900" font-size="9.5" letter-spacing="1.2">RAIDERS</text>
+                <!-- Helmet / Head Silhouette -->
+                <ellipse cx="42" cy="52" rx="14" ry="17" fill="#cbd5e1"/>
+                <path d="M28,48 Q42,34 56,48 L56,56 Q42,50 28,56 Z" fill="#475569"/>
+                <rect x="33" y="48" width="9" height="6" rx="1.5" fill="#07080a"/>
+                <circle cx="48" cy="51" r="2" fill="#07080a"/>
+                <path d="M36,61 Q42,64 48,61" stroke="#07080a" stroke-width="2" fill="none"/>
+              </g>
+              <!-- Custom Tag JER4L -->
+              <text x="225" y="128" text-anchor="middle" fill="#ffffff" font-family="Impact, Arial Narrow, sans-serif" font-weight="900" font-size="72" letter-spacing="3">JER4L</text>
+              <!-- Bottom Motto -->
+              <text x="180" y="162" text-anchor="middle" fill="#ffffff" font-family="Arial Black, sans-serif" font-weight="900" font-size="11.5" letter-spacing="1.1">COMMITMENT TO EXCELLENCE</text>
+            </svg>
           </div>
         </div>
-        <div class="box-row" onclick="copyText(state.vehicle.vin,'VIN copied')" style="cursor:pointer;">
-          <div><div class="micro-label">VIN (Tap to Copy)</div><div class="vin-val">5N1DR3DK9NC255719</div></div>
-          <span class="copy-btn">Copy</span>
+        <div class="box-row">
+          <div><div class="micro-label">VIN</div><div class="vin-val">5N1DR3DK9NC255719</div></div>
+          <button class="copy-btn" onclick="copyText(state.vehicle.vin,'VIN copied')">Copy</button>
         </div>
         <div class="box-row" style="margin-bottom:12px;">
           <div><div class="micro-label">Current Odometer</div><div class="odo-val"><span id="heroOdo">87,447</span> <span>miles</span></div></div>
@@ -360,7 +389,7 @@
         parts: [
           { label: '12V Battery', value: 'Group 94R (DIN H7) AGM, 70Ah+ (150A Alt)' },
           { label: 'Key Fob Battery', value: 'CR2032 3V Lithium Coin Cell (24-Mo Interval)' },
-          { label: 'Wiper Blade Sizes', value: '26" Driver / 18" Passenger / 12" Rear' },
+          { label: 'Wiper Blade Sizes', value: '26" Driver / 18" Passenger / 10" Rear' },
           { label: 'Paint Code', value: 'DAN - Obsidian Green Pearl (#1E3328)' }
         ],
         fluids: [
@@ -390,6 +419,11 @@
         const p = JSON.parse(raw), m = { ...structuredClone(DEFAULT_STATE), ...p };
         if (Array.isArray(p.intervals) && !p.intervals.some(i => i.id === 'i4')) m.intervals.push(structuredClone(DEFAULT_STATE.intervals[3]));
         if (typeof p.notes !== 'string') m.notes = DEFAULT_STATE.notes;
+        if (m.specs?.parts) {
+          m.specs.parts = m.specs.parts.map(item =>
+            item.label === 'Wiper Blade Sizes' ? { ...item, value: '26" Driver / 18" Passenger / 10" Rear' } : item
+          );
+        }
         return m;
       } catch { return structuredClone(DEFAULT_STATE); }
     }
@@ -495,7 +529,6 @@
     }
     function renderAll() {
       const odo = Number(state.vehicle.odometer).toLocaleString();
-      document.getElementById('headerOdoText').textContent = odo + ' mi';
       document.getElementById('heroOdo').textContent = odo;
       const nb = document.getElementById('vehicleNotesInput');
       if (nb && document.activeElement !== nb) nb.value = state.notes || '';
