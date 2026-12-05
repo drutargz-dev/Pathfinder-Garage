@@ -7,6 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black" />
   <meta name="apple-mobile-web-app-title" content="Pathfinder Garage" />
   <meta name="theme-color" content="#0c0d0f" />
+  <link id="appleTouchIcon" rel="apple-touch-icon" sizes="180x180" href="" />
   <title>Pathfinder Garage — 2022 Nissan Pathfinder Platinum</title>
   <style>
     :root {
@@ -33,6 +34,7 @@
       margin: 0;
       background-color: var(--bg);
       color: var(--text);
+      overflow-x: hidden;
     }
 
     body {
@@ -219,6 +221,19 @@
       font-weight: 700;
     }
 
+    .octane-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid #3a404b;
+      color: var(--accent);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+
     .odo-row {
       display: flex;
       align-items: baseline;
@@ -295,20 +310,31 @@
 
     .fuel-form-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       gap: 8px;
       margin-top: 8px;
     }
 
+    .fuel-form-grid > div {
+      min-width: 0;
+    }
+
     .fuel-form-grid input,
     .fuel-form-grid select {
+      display: block;
       width: 100%;
+      min-width: 0;
+      max-width: 100%;
+      height: 38px;
       background: #0d0f12;
       border: 1px solid #383e48;
       border-radius: 10px;
-      padding: 9px 11px;
+      padding: 8px 10px;
       color: var(--text);
-      font-size: 0.88rem;
+      font-size: 0.86rem;
+      font-family: inherit;
+      -webkit-appearance: none;
+      appearance: none;
     }
 
     .fuel-form-grid .full-span {
@@ -562,7 +588,7 @@
       </div>
     </div>
 
-    <!-- TAB 1: GARAGE (Keep clean look from screenshot) -->
+    <!-- TAB 1: GARAGE -->
     <section id="tab-garage" class="tab-view active">
       <div class="card">
         <div class="card-header">
@@ -643,11 +669,14 @@
       </div>
     </section>
 
-    <!-- TAB 4: FUEL & FILL-UPS (Carfax-Style Log) -->
+    <!-- TAB 4: FUEL & FILL-UPS -->
     <section id="tab-fuel" class="tab-view">
       <div class="card">
         <div class="card-header">
-          <span class="card-label">Fuel Summary</span>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <span class="card-label">Fuel Summary</span>
+            <span class="octane-tag">87 Octane</span>
+          </div>
           <button class="btn btn-sm btn-accent" id="toggleFuelFormBtn">+ Log Fill-Up</button>
         </div>
 
@@ -689,7 +718,7 @@
             </div>
             <div class="full-span">
               <label style="font-size:0.7rem; color:var(--muted); display:block; margin-bottom:4px;">Station / Notes (optional)</label>
-              <input type="text" id="fuelNotesInput" placeholder="e.g., Wells / Elko • Regular 87" />
+              <input type="text" id="fuelNotesInput" placeholder="e.g. Station or notes" />
             </div>
           </div>
           <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:10px;">
@@ -701,7 +730,7 @@
       <div class="card">
         <div class="card-header">
           <span class="card-label">Fill-Up History</span>
-          <span style="font-size:0.72rem; color:var(--muted)">18.5 gal tank</span>
+          <span style="font-size:0.72rem; color:var(--muted)">18.5 gal tank • Regular 87</span>
         </div>
         <ul class="clean-list" id="fuelHistoryList"></ul>
       </div>
@@ -717,7 +746,7 @@
           <div class="spec-box"><div class="k">Engine</div><div class="v">3.5L VQ35DD V6 (284 hp)</div></div>
           <div class="spec-box"><div class="k">Transmission</div><div class="v">9-Speed Auto • Int. 4WD</div></div>
           <div class="spec-box"><div class="k">Motor Oil</div><div class="v">0W-20 Full Synth (5.4 qt)</div></div>
-          <div class="spec-box"><div class="k">Fuel Tank</div><div class="v">18.5 gal • Regular 87</div></div>
+          <div class="spec-box"><div class="k">Fuel & Tank</div><div class="v">87 Octane • 18.5 gal</div></div>
           <div class="spec-box"><div class="k">Tires & Cold PSI</div><div class="v">255/50R20 109V • 35 PSI</div></div>
           <div class="spec-box"><div class="k">Wheel Lug Torque</div><div class="v">83 ft-lbs (113 N·m)</div></div>
           <div class="spec-box"><div class="k">Wiper Blades</div><div class="v">26" Driver / 18" Pass / 12" Rear</div></div>
@@ -782,6 +811,84 @@
   </div>
 
   <script>
+    (function generateCustomAppIcon() {
+      try {
+        const size = 180;
+        const canvas = document.createElement('canvas');
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext('2d');
+
+        const bgGrad = ctx.createLinearGradient(0, 0, size, size);
+        bgGrad.addColorStop(0, '#23272e');
+        bgGrad.addColorStop(0.5, '#121418');
+        bgGrad.addColorStop(1, '#090a0c');
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, size, size);
+
+        ctx.strokeStyle = 'rgba(212, 216, 221, 0.28)';
+        ctx.lineWidth = 3;
+        ctx.strokeRect(10, 10, size - 20, size - 20);
+
+        const cx = size / 2;
+        const cy = 96;
+        const radius = 56;
+        ctx.beginPath();
+        ctx.arc(cx, cy, radius, Math.PI * 0.8, Math.PI * 2.2);
+        ctx.strokeStyle = '#383f4a';
+        ctx.lineWidth = 10;
+        ctx.lineCap = 'round';
+        ctx.stroke();
+
+        const arcGrad = ctx.createLinearGradient(30, 40, 150, 140);
+        arcGrad.addColorStop(0, '#9aa3ad');
+        arcGrad.addColorStop(0.5, '#ffffff');
+        arcGrad.addColorStop(1, '#b8c0c8');
+        ctx.beginPath();
+        ctx.arc(cx, cy, radius, Math.PI * 0.8, Math.PI * 1.85);
+        ctx.strokeStyle = arcGrad;
+        ctx.lineWidth = 10;
+        ctx.lineCap = 'round';
+        ctx.stroke();
+
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(-0.48);
+        ctx.beginPath();
+        ctx.moveTo(-6, 0);
+        ctx.lineTo(0, -44);
+        ctx.lineTo(6, 0);
+        ctx.closePath();
+        ctx.fillStyle = '#f3f5f7';
+        ctx.fill();
+        ctx.restore();
+
+        ctx.beginPath();
+        ctx.arc(cx, cy, 9, 0, Math.PI * 2);
+        ctx.fillStyle = '#d4d8dd';
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(cx, cy, 4, 0, Math.PI * 2);
+        ctx.fillStyle = '#121418';
+        ctx.fill();
+
+        ctx.fillStyle = '#1c2026';
+        ctx.fillRect(46, 134, 88, 22);
+        ctx.strokeStyle = '#6c7582';
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(46, 134, 88, 22);
+
+        ctx.fillStyle = '#eef1f4';
+        ctx.font = '800 13px -apple-system, BlinkMacSystemFont, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('JER4L', cx, 145.5);
+
+        const iconLink = document.getElementById('appleTouchIcon');
+        if (iconLink) iconLink.href = canvas.toDataURL('image/png');
+      } catch (e) {}
+    })();
+
     const PLATE_IMAGE_URL = './jer4l-plate.jpg';
     document.getElementById('plateThumbImg').src = PLATE_IMAGE_URL;
     document.getElementById('plateModalImg').src = PLATE_IMAGE_URL;
@@ -860,28 +967,6 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function addMiles(miles, source = 'Drive') {
-      const rounded = Math.round(Number(miles));
-      if (!rounded || rounded <= 0) return;
-
-      state.odometer += rounded;
-      const now = new Date();
-      const stamp = now.toLocaleDateString([], { month: 'short', day: 'numeric' }) +
-        ' ' + now.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
-
-      state.trips.unshift({
-        miles: rounded,
-        source,
-        date: stamp,
-        newOdo: state.odometer
-      });
-      state.trips = state.trips.slice(0, 20);
-
-      saveState();
-      render();
-      showBanner(`+${rounded} mi logged (${source}) → ${state.odometer.toLocaleString()} mi`);
-    }
-
     function setExactOdometer(val, silent = false) {
       const num = Math.round(Number(val));
       if (isNaN(num) || num < 0) return;
@@ -896,7 +981,6 @@
     }
 
     function recalculateAllMpg() {
-      // Sort ascending by odometer to compute accurate tank-to-tank MPG across months of history
       const asc = [...state.fuelLogs].sort((a, b) => a.odo - b.odo);
       let pendingMiles = 0;
       let pendingGallons = 0;
@@ -1074,7 +1158,7 @@
       const tripLog = document.getElementById('tripLogList');
       tripLog.innerHTML = '';
       if (!state.trips.length) {
-        tripLog.innerHTML = '<li style="color:var(--muted)">No drives logged yet. CarPlay trips sync automatically when you open the app.</li>';
+        tripLog.innerHTML = '<li style="color:var(--muted)">Odometer updates automatically whenever you log a fill-up in the Fuel tab.</li>';
       } else {
         state.trips.forEach(t => {
           const li = document.createElement('li');
@@ -1086,7 +1170,6 @@
         });
       }
 
-      // Fuel Summary & Full History
       const mpgList = state.fuelLogs.filter(f => typeof f.mpg === 'number' && f.mpg > 0);
       const totalSpent = state.fuelLogs.reduce((sum, f) => sum + (Number(f.total) || 0), 0);
       document.getElementById('fuelLastMpg').textContent = mpgList.length ? `${mpgList[0].mpg} MPG` : '—';
@@ -1099,7 +1182,7 @@
       const fuelHist = document.getElementById('fuelHistoryList');
       fuelHist.innerHTML = '';
       if (!state.fuelLogs.length) {
-        fuelHist.innerHTML = '<li style="color:var(--muted)">No fill-ups logged yet. Tap "+ Log Fill-Up" to start building your multi-month fuel history.</li>';
+        fuelHist.innerHTML = '<li style="color:var(--muted)">No fill-ups logged yet. Tap "+ Log Fill-Up" to start building your multi-month 87-octane fuel history.</li>';
       } else {
         state.fuelLogs.forEach(f => {
           const metaParts = [
@@ -1163,7 +1246,6 @@
       });
     }
 
-    // Event Listeners
     document.getElementById('toggleEditBtn').addEventListener('click', () => {
       const editor = document.getElementById('odoEditor');
       const input = document.getElementById('odoInput');
@@ -1264,7 +1346,6 @@
       }
     });
 
-    // Plate Modal
     const plateModal = document.getElementById('plateModal');
     document.getElementById('openPlateModal').addEventListener('click', () => plateModal.classList.add('open'));
     document.getElementById('closePlateModal').addEventListener('click', () => plateModal.classList.remove('open'));
