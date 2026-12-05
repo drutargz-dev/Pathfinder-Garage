@@ -99,6 +99,18 @@
       -ms-overflow-style: none;
       scrollbar-width: none;
     }
+    /* Fix iOS Safari native date input intrinsic min-width overflow */
+input, select, textarea {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+input[type="date"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  display: block;
+}
   </style>
 </head>
 <body class="min-h-screen antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
